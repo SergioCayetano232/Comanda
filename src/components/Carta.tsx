@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { CATEGORIAS, PLATOS } from "@/data/carta";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { CATEGORIAS, PLATOS, type Categoria } from "@/data/carta";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
 import { Ilustracion } from "./Ilustracion";
 import { Ornamento } from "./Ornamento";
@@ -12,9 +13,49 @@ const OPCIONES: { id: Filtro; nombre: string }[] = [
   ...CATEGORIAS,
 ];
 
-export function Carta() {
-  const [filtro, setFiltro] = useState<Filtro>("todo");
+// Un valor que no sea una categoría (enlace viejo o mal escrito) muestra todo.
+function leerFiltro(valor: string | null): Filtro {
+  return CATEGORIAS.some((c) => c.id === valor) ? (valor as Categoria) : "todo";
+}
 
+// El filtro vive en la URL (?categoria=brasa): se puede compartir, sobrevive a
+// una recarga y el botón atrás del navegador vuelve al anterior.
+export function Carta() {
+  return (
+    // La página es estática: hasta que el navegador lee la URL se ve la carta entera.
+    <Suspense fallback={<ListaCarta filtro="todo" onCambiar={() => {}} />}>
+      <CartaConFiltro />
+    </Suspense>
+  );
+}
+
+function CartaConFiltro() {
+  const filtro = leerFiltro(useSearchParams().get("categoria"));
+
+  function cambiar(nuevo: Filtro) {
+    if (nuevo === filtro) return;
+    const params = new URLSearchParams(window.location.search);
+    if (nuevo === "todo") params.delete("categoria");
+    else params.set("categoria", nuevo);
+    const consulta = params.toString();
+    // pushState crea una entrada en el historial; Next actualiza useSearchParams.
+    window.history.pushState(
+      null,
+      "",
+      consulta ? `?${consulta}` : window.location.pathname,
+    );
+  }
+
+  return <ListaCarta filtro={filtro} onCambiar={cambiar} />;
+}
+
+function ListaCarta({
+  filtro,
+  onCambiar,
+}: {
+  filtro: Filtro;
+  onCambiar: (filtro: Filtro) => void;
+}) {
   const secciones = CATEGORIAS.filter(
     (c) => filtro === "todo" || c.id === filtro,
   ).map((c) => ({
@@ -30,7 +71,7 @@ export function Carta() {
         <FiltroCategorias
           opciones={OPCIONES}
           seleccionado={filtro}
-          onCambiar={setFiltro}
+          onCambiar={onCambiar}
         />
       </div>
 
