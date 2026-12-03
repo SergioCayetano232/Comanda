@@ -8,6 +8,8 @@
   --color-avena: #bfae94;
   --color-ambar: #d9a35a;
   --color-filete: #5c4634;
+  /* Solo para el brillo de las ascuas de la cabecera */
+  --color-ascua: #f2893b;
 
   --font-serif: var(--font-alegreya);
   --font-versalitas: var(--font-alegreya-sc);
@@ -35,4 +37,60 @@ body {
 ::selection {
   background: var(--color-ambar);
   color: var(--color-madera);
+}
+
+/* Ascuas y chispas de la cabecera: solo opacity y transform. */
+@keyframes brillar {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* La chispa sube en el primer tramo del ciclo y el resto del tiempo está
+   apagada, así que solo aparece de vez en cuando. */
+@keyframes subir {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  4% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+    transform: translate3d(var(--deriva, 12px), -9rem, 0) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--deriva, 12px), -9rem, 0) scale(0.4);
+  }
+}
+
+.ascua {
+  animation: brillar var(--duracion, 4s) ease-in-out var(--retraso, 0s) infinite;
+}
+
+.chispa {
+  opacity: 0;
+  animation: subir var(--duracion, 11s) ease-out var(--retraso, 0s) infinite;
+}
+
+/* Fuera de pantalla no se anima nada */
+[data-pausado] .ascua,
+[data-pausado] .chispa {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascua {
+    animation: none;
+    opacity: 0.5;
+  }
+  .chispa {
+    display: none;
+  }
 }

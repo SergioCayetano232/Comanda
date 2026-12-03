@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CATEGORIAS, PLATOS } from "@/data/carta";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
+import { Ilustracion } from "./Ilustracion";
 import { Ornamento } from "./Ornamento";
 import { PlatoItem } from "./PlatoItem";
 
@@ -46,8 +47,9 @@ export function Carta() {
           {i > 0 && <Ornamento className="mb-10" />}
           <h2
             id={`sec-${seccion.id}`}
-            className="border-b-[3px] border-double border-filete pb-2 font-versalitas text-3xl font-medium text-ambar"
+            className="group flex items-end gap-3 border-b-[3px] border-double border-filete pb-2 font-versalitas text-3xl font-medium text-ambar"
           >
+            <Ilustracion categoria={seccion.id} />
             {seccion.nombre}
           </h2>
           <ul className="divide-y divide-filete">

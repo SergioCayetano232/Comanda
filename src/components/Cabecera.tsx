@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { FOTO_CABECERA } from "@/data/fotos";
+import { Ascuas } from "./Ascuas";
 
 // Parallax suave: la foto se desplaza a un 30 % de la velocidad del scroll.
 // Solo mueve transform, solo mientras la cabecera está en pantalla y nunca
@@ -33,6 +34,8 @@ export function Cabecera() {
 
     const observador = new IntersectionObserver(([entrada]) => {
       visible = entrada.isIntersecting;
+      // Pausa las ascuas cuando la cabecera no se ve
+      cabecera.toggleAttribute("data-pausado", !visible);
     });
     observador.observe(cabecera);
     window.addEventListener("scroll", alHacerScroll, { passive: true });
@@ -67,6 +70,7 @@ export function Cabecera() {
         />
         {/* Tinte sólido muy ligero: apaga las zonas claras del suelo en pantallas anchas */}
         <div className="absolute inset-0 bg-madera/30" />
+        <Ascuas />
       </div>
 
       {/* Velo sólido bajo el texto: el título se lee igual sea cual sea la zona de la foto */}
