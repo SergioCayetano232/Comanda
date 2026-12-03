@@ -35,7 +35,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${alegreya.variable} ${alegreyaSC.variable} ${alegreyaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <a
+          href="#contenido"
+          className="sr-only rounded-full bg-ambar px-5 py-3 font-bold text-madera focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+        >
+          Saltar al contenido
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

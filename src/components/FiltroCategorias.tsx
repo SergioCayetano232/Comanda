@@ -25,7 +25,7 @@ export function FiltroCategorias({ opciones, seleccionado, onCambiar }: Props) {
             type="button"
             aria-pressed={activo}
             onClick={() => onCambiar(opcion.id)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema ${
+            className={`h-11 shrink-0 rounded-full border px-4 text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema ${
               activo
                 ? "border-ambar bg-ambar text-madera"
                 : "border-avena/70 text-crema hover:border-crema active:bg-tabla"

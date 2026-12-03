@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <Cabecera />
-      <main className="mx-auto w-full max-w-2xl px-4 pb-28">
+      <main id="contenido" className="mx-auto w-full max-w-2xl px-4 pb-28">
         <CarruselBrasa />
         <Carta />
         <ResumenPedido />

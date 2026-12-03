@@ -15,7 +15,7 @@ export function PlatoItem({ plato }: { plato: Plato }) {
         <div className="relative mt-1 size-20 shrink-0 self-start overflow-hidden rounded-sm border border-filete sm:size-24">
           <Image
             src={foto.src}
-            alt={foto.alt}
+            alt=""
             fill
             placeholder="blur"
             sizes="96px"

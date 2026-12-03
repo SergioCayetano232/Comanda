@@ -22,6 +22,13 @@ html {
   /* Deja sitio al filtro fijo de arriba y a la barra del pedido al moverse con Tab */
   scroll-padding-top: 5rem;
   scroll-padding-bottom: 5rem;
+  /* Sin el retardo de doble toque en el móvil y con un resaltado propio al tocar */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(
+    in srgb,
+    var(--color-ambar) 25%,
+    transparent
+  );
 }
 
 body {
@@ -85,12 +92,22 @@ body {
   animation-play-state: paused;
 }
 
+/* Pausadas con el botón de la cabecera: quietas y sin chispas */
+[data-ascuas="pausa"] .ascua {
+  animation: none;
+  opacity: 0.5;
+}
+[data-ascuas="pausa"] .chispa {
+  display: none;
+}
+
+/* Con «reducir movimiento», quietas salvo que se reanuden con el botón */
 @media (prefers-reduced-motion: reduce) {
-  .ascua {
+  header:not([data-ascuas="activa"]) .ascua {
     animation: none;
     opacity: 0.5;
   }
-  .chispa {
+  header:not([data-ascuas="activa"]) .chispa {
     display: none;
   }
 }

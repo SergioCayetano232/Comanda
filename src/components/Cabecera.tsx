@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { FOTO_CABECERA } from "@/data/fotos";
+import { cambiarAscuas, useAscuas } from "@/lib/ascuas";
 import { Ascuas } from "./Ascuas";
 
 // Parallax suave: la foto se desplaza a un 30 % de la velocidad del scroll.
@@ -11,6 +12,7 @@ import { Ascuas } from "./Ascuas";
 const FACTOR = 0.3;
 
 export function Cabecera() {
+  const ascuas = useAscuas();
   const refCabecera = useRef<HTMLElement>(null);
   const refFoto = useRef<HTMLDivElement>(null);
 
@@ -52,6 +54,7 @@ export function Cabecera() {
   return (
     <header
       ref={refCabecera}
+      data-ascuas={ascuas ?? undefined}
       className="relative isolate flex min-h-[26rem] items-end overflow-hidden sm:min-h-[32rem]"
     >
       {/* Más alta que la cabecera para que el desplazamiento no deje huecos */}
@@ -59,9 +62,10 @@ export function Cabecera() {
         ref={refFoto}
         className="absolute inset-x-0 -top-[10%] -z-10 h-[130%] will-change-transform"
       >
+        {/* Foto de ambiente: alt vacío para que el lector de pantalla pase directo al título */}
         <Image
-          src={FOTO_CABECERA.src}
-          alt={FOTO_CABECERA.alt}
+          src={FOTO_CABECERA}
+          alt=""
           fill
           preload
           placeholder="blur"
@@ -82,6 +86,29 @@ export function Cabecera() {
           </p>
         </div>
       </div>
+
+      {/* Al final del HTML para que se lea después del título; se ve arriba a la derecha */}
+      <BotonAscuas pausadas={ascuas === "pausa"} />
     </header>
+  );
+}
+
+// Pausa y reanuda las ascuas y chispas. La elección se guarda en el navegador.
+function BotonAscuas({ pausadas }: { pausadas: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={() => cambiarAscuas(pausadas ? "activa" : "pausa")}
+      aria-label={pausadas ? "Reanudar las ascuas" : "Pausar las ascuas"}
+      className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full border border-filete bg-madera/70 text-crema hover:border-avena active:bg-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+    >
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4">
+        {pausadas ? (
+          <path d="M5 3.5v9l7-4.5Z" fill="currentColor" />
+        ) : (
+          <path d="M5 3.5v9M11 3.5v9" stroke="currentColor" strokeWidth="2" />
+        )}
+      </svg>
+    </button>
   );
 }

@@ -123,7 +123,11 @@ export function CarruselBrasa() {
                 </span>
               </div>
               <div className="mt-3">
-                <AccionPlato id={plato.id} nombre={plato.nombre} />
+                <AccionPlato
+                    id={plato.id}
+                    nombre={plato.nombre}
+                    contexto="en Lo de la brasa"
+                  />
               </div>
             </li>
           );

@@ -9,12 +9,12 @@ import pulpo from "../../public/fotos/pulpo.jpg";
 // Importadas de forma estática: Next conoce su tamaño y genera el desenfoque de carga.
 export type Foto = { src: StaticImageData; alt: string };
 
-export const FOTO_CABECERA: Foto = {
-  src: cabecera,
-  alt: "Brasas de carbón encendidas en una parrilla, soltando chispas",
-};
+// Brasas de carbón soltando chispas. Es de ambiente y se usa con alt vacío.
+export const FOTO_CABECERA: StaticImageData = cabecera;
 
-// Solo los platos de la brasa llevan foto. Créditos en el README.
+// Solo los platos de la brasa llevan foto. El alt se usa en el carrusel;
+// en la lista de la carta van con alt vacío porque el nombre está al lado.
+// Créditos en el README.
 export const FOTOS_PLATOS: Record<string, Foto> = {
   chuleton: {
     src: chuleton,

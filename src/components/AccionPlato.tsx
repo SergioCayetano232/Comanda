@@ -4,9 +4,15 @@ import { useEffect, useRef } from "react";
 import { anadir, useCarrito } from "@/lib/carrito";
 import { ControlCantidad } from "./ControlCantidad";
 
-type Props = { id: string; nombre: string };
+type Props = {
+  id: string;
+  nombre: string;
+  // Se añade al nombre accesible para distinguir el mismo plato en dos sitios
+  contexto?: string;
+};
 
-export function AccionPlato({ id, nombre }: Props) {
+export function AccionPlato({ id, nombre, contexto }: Props) {
+  const sufijo = contexto ? `, ${contexto}` : "";
   const cantidad = useCarrito().cantidadDe(id);
   const enCarrito = cantidad > 0;
 
@@ -28,6 +34,7 @@ export function AccionPlato({ id, nombre }: Props) {
         id={id}
         nombre={nombre}
         cantidad={cantidad}
+        contexto={contexto}
         refMas={refMas}
         onQuitarUltima={() => {
           moverFoco.current = true;
@@ -44,8 +51,8 @@ export function AccionPlato({ id, nombre }: Props) {
         moverFoco.current = true;
         anadir(id);
       }}
-      aria-label={`Añadir ${nombre} al pedido`}
-      className="h-10 rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+      aria-label={`Añadir ${nombre} al pedido${sufijo}`}
+      className="h-11 rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
     >
       Añadir
     </button>

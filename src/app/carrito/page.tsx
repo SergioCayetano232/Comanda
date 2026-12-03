@@ -7,7 +7,10 @@ export const metadata: Metadata = {
 
 export default function CarritoPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 pt-8 pb-16">
+    <main
+      id="contenido"
+      className="mx-auto w-full max-w-2xl px-4 pt-8 pb-16"
+    >
       <Pedido />
     </main>
   );

@@ -20,13 +20,16 @@ export function Pedido() {
 
   return (
     <>
-      <Link href="/" className={`text-avena ${enlace}`}>
+      <Link
+        href="/"
+        className={`inline-flex min-h-11 items-center text-avena ${enlace}`}
+      >
         ← Volver a la carta
       </Link>
       <h1
         ref={refTitulo}
         tabIndex={-1}
-        className="mt-6 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium focus:outline-none"
+        className="mt-4 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium focus:outline-none"
       >
         Tu pedido
       </h1>
@@ -71,7 +74,7 @@ export function Pedido() {
                       enfocarTitulo();
                     }}
                     aria-label={`Eliminar ${linea.nombre} del pedido`}
-                    className={`text-sm text-avena ${enlace}`}
+                    className={`min-h-11 px-1 text-sm text-avena ${enlace}`}
                   >
                     Eliminar
                   </button>
