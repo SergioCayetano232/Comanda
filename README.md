@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Créditos de las fotos
+
+Todas las fotos se usan con la licencia gratuita de [Pexels](https://www.pexels.com/license/). Están recortadas y comprimidas en `public/fotos/`.
+
+| Archivo | Autor | Foto | Web |
+| --- | --- | --- | --- |
+| `cabecera.jpg` | Andrej Zeman | [Brasas en una parrilla de carbón](https://www.pexels.com/photo/grilling-meat-on-a-charcoal-grill-5533764/) | Pexels |
+| `chuleton.jpg` | René Roa | [Chuletón sobre la llama](https://www.pexels.com/photo/meat-with-bone-on-a-flaming-grill-12261087/) | Pexels |
+| `costillas.jpg` | Julia Filirovska | [Costillas en la parrilla](https://www.pexels.com/photo/meat-grilling-on-barbe-8250286/) | Pexels |
+| `pollo.jpg` | Diana | [Pollo a la parrilla de noche](https://www.pexels.com/photo/grilled-chicken-wings-on-barbecue-at-night-35382694/) | Pexels |
+| `chorizo.jpg` | Mateusz Dach | [Chorizos en parrilla de carbón](https://www.pexels.com/photo/two-sausages-on-charcoal-grill-1275692/) | Pexels |
+| `pulpo.jpg` | Tomi Saputra | [Pulpo sobre la llama](https://www.pexels.com/photo/grilled-octopus-tentacle-on-rustic-flame-34973510/) | Pexels |
