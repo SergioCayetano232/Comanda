@@ -57,6 +57,7 @@ export const NOMBRES_ALERGENOS: Record<Alergeno, string> = {
   moluscos: "Moluscos",
 };
 
+// \u00a0 es un espacio que no se parte: el número no queda separado de su unidad.
 export const PLATOS: Plato[] = [
   // Entrantes
   {
@@ -104,7 +105,7 @@ export const PLATOS: Plato[] = [
   {
     id: "chuleton",
     nombre: "Chuletón de vaca",
-    descripcion: "1 kg aprox., madurado 30 días. Para dos.",
+    descripcion: "1\u00a0kg aprox., madurado 30 días. Para dos.",
     categoria: "brasa",
     precio: 4800,
     alergenos: [],
@@ -206,7 +207,7 @@ export const PLATOS: Plato[] = [
   {
     id: "cana",
     nombre: "Caña",
-    descripcion: "Cerveza de barril, 25 cl.",
+    descripcion: "Cerveza de barril, 25\u00a0cl.",
     categoria: "bebidas",
     precio: 250,
     alergenos: ["gluten"],
@@ -222,7 +223,7 @@ export const PLATOS: Plato[] = [
   {
     id: "agua",
     nombre: "Agua mineral",
-    descripcion: "Botella de 50 cl.",
+    descripcion: "Botella de 50\u00a0cl.",
     categoria: "bebidas",
     precio: 200,
     alergenos: [],
@@ -230,7 +231,7 @@ export const PLATOS: Plato[] = [
   {
     id: "refresco",
     nombre: "Refresco",
-    descripcion: "Cola, naranja o limón. 33 cl.",
+    descripcion: "Cola, naranja o limón. 33\u00a0cl.",
     categoria: "bebidas",
     precio: 280,
     alergenos: [],

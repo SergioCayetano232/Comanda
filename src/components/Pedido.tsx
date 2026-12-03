@@ -24,7 +24,20 @@ export function Pedido() {
         href="/"
         className={`inline-flex min-h-11 items-center text-avena ${enlace}`}
       >
-        ← Volver a la carta
+        {/* Flecha dibujada y separada del texto, que es lo que se lee */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className="mr-2 size-4 shrink-0"
+        >
+          <path
+            d="M13 8H3m4-4L3 8l4 4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+        </svg>
+        Volver a la carta
       </Link>
       <h1
         ref={refTitulo}
@@ -85,7 +98,7 @@ export function Pedido() {
 
           <div role="status" className="mt-6 flex items-baseline justify-between">
             <span className="text-lg">
-              Total · {unidades} {unidades === 1 ? "producto" : "productos"}
+              Total de {unidades} {unidades === 1 ? "producto" : "productos"}
             </span>
             <span className="font-serif text-3xl font-medium text-ambar">
               {formatearPrecio(total)}

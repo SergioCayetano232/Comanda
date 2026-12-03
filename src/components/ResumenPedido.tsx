@@ -24,7 +24,8 @@ export function ResumenPedido() {
           className="mx-auto flex max-w-2xl items-baseline justify-between gap-4 px-4 py-4 font-medium text-madera focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-madera"
         >
           <span>
-            Ver pedido · {unidades} {unidades === 1 ? "producto" : "productos"}
+            Ver pedido de {unidades}{" "}
+            {unidades === 1 ? "producto" : "productos"}
           </span>
           <span className="text-lg font-bold">
             {formatearPrecio(total)}
