@@ -12,7 +12,7 @@ type Props = {
 };
 
 const boton =
-  "flex size-10 items-center justify-center rounded-full border border-linea text-xl leading-none hover:border-carbon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carbon disabled:opacity-40 disabled:hover:border-linea";
+  "flex size-10 items-center justify-center rounded-full border border-avena/70 text-xl leading-none hover:border-crema active:bg-tabla focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-40 disabled:hover:border-avena/70";
 
 export function ControlCantidad({
   id,
@@ -44,7 +44,7 @@ export function ControlCantidad({
       >
         <span aria-hidden="true">−</span>
       </button>
-      <span className="min-w-6 text-center text-lg font-semibold">
+      <span className="min-w-6 text-center text-lg font-bold">
         {cantidad}
       </span>
       <button

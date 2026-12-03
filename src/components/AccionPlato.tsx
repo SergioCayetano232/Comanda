@@ -45,7 +45,7 @@ export function AccionPlato({ id, nombre }: Props) {
         anadir(id);
       }}
       aria-label={`Añadir ${nombre} al pedido`}
-      className="h-10 rounded-full border border-carbon px-5 font-semibold hover:bg-carbon hover:text-papel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carbon"
+      className="h-10 rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
     >
       Añadir
     </button>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CATEGORIAS, PLATOS } from "@/data/carta";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
+import { Ornamento } from "./Ornamento";
 import { PlatoItem } from "./PlatoItem";
 
 const OPCIONES: { id: Filtro; nombre: string }[] = [
@@ -24,7 +25,7 @@ export function Carta() {
 
   return (
     <>
-      <div className="sticky top-0 z-10 -mx-4 border-b border-linea bg-papel px-4 py-3">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 py-3 sm:mx-0 sm:px-0">
         <FiltroCategorias
           opciones={OPCIONES}
           seleccionado={filtro}
@@ -36,16 +37,20 @@ export function Carta() {
         {total} platos
       </p>
 
-      {secciones.map((seccion) => (
+      {secciones.map((seccion, i) => (
         <section
           key={seccion.id}
           aria-labelledby={`sec-${seccion.id}`}
-          className="mt-8"
+          className="mt-10"
         >
-          <h2 id={`sec-${seccion.id}`} className="font-serif text-2xl text-brasa">
+          {i > 0 && <Ornamento className="mb-10" />}
+          <h2
+            id={`sec-${seccion.id}`}
+            className="border-b-[3px] border-double border-filete pb-2 font-versalitas text-3xl font-medium text-ambar"
+          >
             {seccion.nombre}
           </h2>
-          <ul className="divide-y divide-linea">
+          <ul className="divide-y divide-filete">
             {seccion.platos.map((plato) => (
               <PlatoItem key={plato.id} plato={plato} />
             ))}
