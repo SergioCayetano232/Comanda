@@ -1,0 +1,62 @@
+"use client";
+
+import type { Ref } from "react";
+import { CANTIDAD_MAXIMA, cambiarCantidad } from "@/lib/carrito";
+
+type Props = {
+  id: string;
+  nombre: string;
+  cantidad: number;
+  refMas?: Ref<HTMLButtonElement>;
+  onQuitarUltima?: () => void;
+};
+
+const boton =
+  "flex size-10 items-center justify-center rounded-full border border-linea text-xl leading-none hover:border-carbon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carbon disabled:opacity-40 disabled:hover:border-linea";
+
+export function ControlCantidad({
+  id,
+  nombre,
+  cantidad,
+  refMas,
+  onQuitarUltima,
+}: Props) {
+  function restar() {
+    if (cantidad === 1) onQuitarUltima?.();
+    cambiarCantidad(id, cantidad - 1);
+  }
+
+  return (
+    <div
+      role="group"
+      aria-label={`Cantidad de ${nombre}`}
+      className="flex items-center gap-3"
+    >
+      <button
+        type="button"
+        onClick={restar}
+        aria-label={
+          cantidad === 1
+            ? `Quitar ${nombre} del pedido`
+            : `Quitar una unidad: ${nombre}`
+        }
+        className={boton}
+      >
+        <span aria-hidden="true">−</span>
+      </button>
+      <span className="min-w-6 text-center text-lg font-semibold">
+        {cantidad}
+      </span>
+      <button
+        ref={refMas}
+        type="button"
+        onClick={() => cambiarCantidad(id, cantidad + 1)}
+        disabled={cantidad >= CANTIDAD_MAXIMA}
+        aria-label={`Añadir una unidad: ${nombre}`}
+        className={boton}
+      >
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+  );
+}

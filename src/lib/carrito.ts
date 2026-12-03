@@ -1,0 +1,112 @@
+import { useMemo, useSyncExternalStore } from "react";
+import { PLATOS, type Plato } from "@/data/carta";
+
+// Solo se guardan id y cantidad; nombre y precio salen siempre de la carta,
+// así un precio antiguo guardado en el navegador nunca llega al total.
+type LineaGuardada = { id: string; cantidad: number };
+
+export type LineaCarrito = Plato & { cantidad: number };
+
+const CLAVE = "comanda:carrito";
+export const CANTIDAD_MAXIMA = 99;
+const VACIO: LineaGuardada[] = [];
+
+let lineas: LineaGuardada[] | null = null;
+const suscriptores = new Set<() => void>();
+
+function leerGuardado(): LineaGuardada[] {
+  try {
+    const datos: unknown = JSON.parse(localStorage.getItem(CLAVE) ?? "[]");
+    if (!Array.isArray(datos)) return VACIO;
+    // Descarta lo que no encaje: platos retirados de la carta o datos manipulados.
+    return datos.filter(
+      (l): l is LineaGuardada =>
+        typeof l?.id === "string" &&
+        PLATOS.some((p) => p.id === l.id) &&
+        Number.isInteger(l.cantidad) &&
+        l.cantidad > 0 &&
+        l.cantidad <= CANTIDAD_MAXIMA,
+    );
+  } catch {
+    return VACIO;
+  }
+}
+
+function obtener(): LineaGuardada[] {
+  if (lineas === null) lineas = leerGuardado();
+  return lineas;
+}
+
+function guardar(nuevas: LineaGuardada[]) {
+  lineas = nuevas;
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(nuevas));
+  } catch {
+    // Sin almacenamiento (modo privado, cuota llena) el carrito sigue en memoria.
+  }
+  suscriptores.forEach((avisar) => avisar());
+}
+
+function suscribir(avisar: () => void) {
+  suscriptores.add(avisar);
+
+  // Mantiene sincronizadas varias pestañas abiertas.
+  const alCambiarOtraPestana = (e: StorageEvent) => {
+    if (e.key !== CLAVE) return;
+    lineas = leerGuardado();
+    avisar();
+  };
+  window.addEventListener("storage", alCambiarOtraPestana);
+
+  return () => {
+    suscriptores.delete(avisar);
+    window.removeEventListener("storage", alCambiarOtraPestana);
+  };
+}
+
+export function cambiarCantidad(id: string, cantidad: number) {
+  const n = Math.min(Math.max(0, Math.trunc(cantidad)), CANTIDAD_MAXIMA);
+  const actuales = obtener();
+
+  if (n === 0) {
+    guardar(actuales.filter((l) => l.id !== id));
+  } else if (actuales.some((l) => l.id === id)) {
+    guardar(actuales.map((l) => (l.id === id ? { ...l, cantidad: n } : l)));
+  } else {
+    guardar([...actuales, { id, cantidad: n }]);
+  }
+}
+
+export function anadir(id: string) {
+  const actual = obtener().find((l) => l.id === id)?.cantidad ?? 0;
+  cambiarCantidad(id, actual + 1);
+}
+
+export function quitar(id: string) {
+  cambiarCantidad(id, 0);
+}
+
+export function vaciar() {
+  guardar([]);
+}
+
+export function useCarrito() {
+  // En el servidor y durante la hidratación el carrito está vacío; justo después
+  // React vuelve a pintar con lo guardado en el navegador.
+  const guardadas = useSyncExternalStore(suscribir, obtener, () => VACIO);
+
+  return useMemo(() => {
+    const items: LineaCarrito[] = guardadas.flatMap((l) => {
+      const plato = PLATOS.find((p) => p.id === l.id);
+      return plato ? [{ ...plato, cantidad: l.cantidad }] : [];
+    });
+
+    return {
+      lineas: items,
+      unidades: items.reduce((n, l) => n + l.cantidad, 0),
+      total: items.reduce((n, l) => n + l.precio * l.cantidad, 0),
+      cantidadDe: (id: string) =>
+        items.find((l) => l.id === id)?.cantidad ?? 0,
+    };
+  }, [guardadas]);
+}

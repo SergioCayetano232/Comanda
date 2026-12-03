@@ -1,5 +1,6 @@
 import { NOMBRES_ALERGENOS, type Plato } from "@/data/carta";
 import { formatearPrecio } from "@/lib/precio";
+import { AccionPlato } from "./AccionPlato";
 
 export function PlatoItem({ plato }: { plato: Plato }) {
   const alergenos = plato.alergenos.map((a) => NOMBRES_ALERGENOS[a]);
@@ -18,11 +19,16 @@ export function PlatoItem({ plato }: { plato: Plato }) {
         </span>
       </div>
       <p className="mt-1 text-gris">{plato.descripcion}</p>
-      <p className="mt-1 text-sm text-gris">
-        {alergenos.length > 0
-          ? `Alérgenos: ${alergenos.join(", ")}`
-          : "Sin alérgenos"}
-      </p>
+      <div className="mt-2 flex items-center justify-between gap-4">
+        <p className="text-sm text-gris">
+          {alergenos.length > 0
+            ? `Alérgenos: ${alergenos.join(", ")}`
+            : "Sin alérgenos"}
+        </p>
+        <div className="shrink-0">
+          <AccionPlato id={plato.id} nombre={plato.nombre} />
+        </div>
+      </div>
     </li>
   );
 }
