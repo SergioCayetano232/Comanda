@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/precio";
 
@@ -12,20 +13,21 @@ export function ResumenPedido() {
     <div
       role="status"
       className={
-        unidades > 0
-          ? "fixed inset-x-0 bottom-0 z-20 border-t border-carbon bg-carbon text-papel"
-          : "sr-only"
+        unidades > 0 ? "fixed inset-x-0 bottom-0 z-20 bg-carbon" : "sr-only"
       }
     >
       {unidades > 0 && (
-        <div className="mx-auto flex max-w-2xl items-baseline justify-between px-4 py-4">
+        <Link
+          href="/carrito"
+          className="mx-auto flex max-w-2xl items-baseline justify-between gap-4 px-4 py-4 text-papel focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-papel"
+        >
           <span>
-            Tu pedido: {unidades} {unidades === 1 ? "producto" : "productos"}
+            Ver pedido · {unidades} {unidades === 1 ? "producto" : "productos"}
           </span>
           <span className="text-lg font-semibold">
             {formatearPrecio(total)}
           </span>
-        </div>
+        </Link>
       )}
     </div>
   );

@@ -90,10 +90,18 @@ export function vaciar() {
   guardar([]);
 }
 
+const sinSuscripcion = () => () => {};
+
 export function useCarrito() {
   // En el servidor y durante la hidratación el carrito está vacío; justo después
   // React vuelve a pintar con lo guardado en el navegador.
   const guardadas = useSyncExternalStore(suscribir, obtener, () => VACIO);
+  // false en el servidor y en la hidratación: evita mostrar «vacío» antes de leer lo guardado.
+  const cargado = useSyncExternalStore(
+    sinSuscripcion,
+    () => true,
+    () => false,
+  );
 
   return useMemo(() => {
     const items: LineaCarrito[] = guardadas.flatMap((l) => {
@@ -102,11 +110,12 @@ export function useCarrito() {
     });
 
     return {
+      cargado,
       lineas: items,
       unidades: items.reduce((n, l) => n + l.cantidad, 0),
       total: items.reduce((n, l) => n + l.precio * l.cantidad, 0),
       cantidadDe: (id: string) =>
         items.find((l) => l.id === id)?.cantidad ?? 0,
     };
-  }, [guardadas]);
+  }, [guardadas, cargado]);
 }
