@@ -1,6 +1,9 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { Plato } from "@/data/carta";
 import { usePlatos } from "./carta-cliente";
+import { CANTIDAD_MAXIMA } from "./limites";
+
+export { CANTIDAD_MAXIMA };
 
 // Solo se guardan id y cantidad; nombre y precio salen siempre de la carta,
 // así un precio antiguo guardado en el navegador nunca llega al total.
@@ -9,7 +12,6 @@ type LineaGuardada = { id: string; cantidad: number };
 export type LineaCarrito = Plato & { cantidad: number };
 
 const CLAVE = "comanda:carrito";
-export const CANTIDAD_MAXIMA = 99;
 const VACIO: LineaGuardada[] = [];
 
 let lineas: LineaGuardada[] | null = null;

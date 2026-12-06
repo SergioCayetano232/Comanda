@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { iniciarPago } from "@/app/carrito/acciones";
 import { quitar, useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/precio";
 import { ControlCantidad } from "./ControlCantidad";
@@ -12,6 +13,51 @@ const enlace =
 export function Pedido() {
   const { cargado, lineas, unidades, total } = useCarrito();
   const refTitulo = useRef<HTMLHeadingElement>(null);
+  const [preparando, iniciarTransicion] = useTransition();
+  const [redirigiendo, setRedirigiendo] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Al volver desde Stripe con el botón atrás, el navegador puede restaurar la
+  // página tal cual la dejó (con el botón bloqueado): se desbloquea.
+  useEffect(() => {
+    const alMostrar = (e: PageTransitionEvent) => {
+      if (e.persisted) setRedirigiendo(false);
+    };
+    window.addEventListener("pageshow", alMostrar);
+    return () => window.removeEventListener("pageshow", alMostrar);
+  }, []);
+
+  // Solo viajan ids y cantidades: el servidor pone nombres y precios.
+  function pagar() {
+    setError(null);
+    iniciarTransicion(async () => {
+      try {
+        const resultado = await iniciarPago(
+          lineas.map((l) => ({ id: l.id, cantidad: l.cantidad })),
+        );
+        if (resultado.ok) {
+          setRedirigiendo(true);
+          window.location.assign(resultado.url);
+          return;
+        }
+        if (resultado.noDisponibles?.length) {
+          const nombres = lineas
+            .filter((l) => resultado.noDisponibles?.includes(l.id))
+            .map((l) => l.nombre);
+          resultado.noDisponibles.forEach(quitar);
+          setError(
+            `${resultado.mensaje} Los hemos quitado del pedido: ${nombres.join(", ")}. Revisa el total y vuelve a pulsar «Pagar».`,
+          );
+          return;
+        }
+        setError(resultado.mensaje);
+      } catch {
+        setError("No hemos podido conectar. Comprueba tu conexión y vuelve a intentarlo.");
+      }
+    });
+  }
+
+  const ocupado = preparando || redirigiendo;
 
   // Al quitar una línea su botón desaparece; el foco vuelve al título.
   function enfocarTitulo() {
@@ -106,13 +152,26 @@ export function Pedido() {
           </div>
           <p className="mt-1 text-sm text-avena">IVA incluido.</p>
 
-          {/* El pago se conectará en una fase posterior. */}
+          {/* aria-disabled en vez de disabled: el botón no pierde el foco mientras espera */}
           <button
             type="button"
-            className="mt-8 h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+            onClick={() => !ocupado && pagar()}
+            aria-disabled={ocupado}
+            className="mt-8 h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:cursor-wait aria-disabled:opacity-70 aria-disabled:hover:bg-ambar"
           >
-            Pagar
+            {redirigiendo
+              ? "Abriendo la página de pago…"
+              : preparando
+                ? "Preparando el pago…"
+                : "Pagar"}
           </button>
+          <p className="mt-3 text-sm text-avena">
+            El pago se hace en la página segura de Stripe.
+          </p>
+          {/* Siempre presente para que el lector de pantalla anuncie el error al aparecer */}
+          <p role="alert" className="mt-4 text-crema empty:hidden">
+            {error}
+          </p>
         </>
       )}
     </>
