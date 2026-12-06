@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
-import { PLATOS, type Plato } from "@/data/carta";
+import type { Plato } from "@/data/carta";
+import { usePlatos } from "./carta-cliente";
 
 // Solo se guardan id y cantidad; nombre y precio salen siempre de la carta,
 // así un precio antiguo guardado en el navegador nunca llega al total.
@@ -18,11 +19,11 @@ function leerGuardado(): LineaGuardada[] {
   try {
     const datos: unknown = JSON.parse(localStorage.getItem(CLAVE) ?? "[]");
     if (!Array.isArray(datos)) return VACIO;
-    // Descarta lo que no encaje: platos retirados de la carta o datos manipulados.
+    // Descarta lo que no encaje (datos manipulados). Los platos que ya no están
+    // en la carta se quitan en useCarrito, que es quien conoce la carta.
     return datos.filter(
       (l): l is LineaGuardada =>
         typeof l?.id === "string" &&
-        PLATOS.some((p) => p.id === l.id) &&
         Number.isInteger(l.cantidad) &&
         l.cantidad > 0 &&
         l.cantidad <= CANTIDAD_MAXIMA,
@@ -96,6 +97,7 @@ export function useCarrito() {
   // En el servidor y durante la hidratación el carrito está vacío; justo después
   // React vuelve a pintar con lo guardado en el navegador.
   const guardadas = useSyncExternalStore(suscribir, obtener, () => VACIO);
+  const platos = usePlatos();
   // false en el servidor y en la hidratación: evita mostrar «vacío» antes de leer lo guardado.
   const cargado = useSyncExternalStore(
     sinSuscripcion,
@@ -105,7 +107,8 @@ export function useCarrito() {
 
   return useMemo(() => {
     const items: LineaCarrito[] = guardadas.flatMap((l) => {
-      const plato = PLATOS.find((p) => p.id === l.id);
+      // Un plato retirado o no disponible desaparece del pedido sin dar error.
+      const plato = platos.find((p) => p.id === l.id);
       return plato ? [{ ...plato, cantidad: l.cantidad }] : [];
     });
 
@@ -117,5 +120,5 @@ export function useCarrito() {
       cantidadDe: (id: string) =>
         items.find((l) => l.id === id)?.cantidad ?? 0,
     };
-  }, [guardadas, cargado]);
+  }, [guardadas, platos, cargado]);
 }

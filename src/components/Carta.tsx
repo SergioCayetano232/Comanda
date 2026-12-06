@@ -2,35 +2,34 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { CATEGORIAS, PLATOS, type Categoria } from "@/data/carta";
+import type { Carta as DatosCarta } from "@/data/carta";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
 import { Ilustracion } from "./Ilustracion";
 import { Ornamento } from "./Ornamento";
 import { PlatoItem } from "./PlatoItem";
 
-const OPCIONES: { id: Filtro; nombre: string }[] = [
-  { id: "todo", nombre: "Todo" },
-  ...CATEGORIAS,
-];
-
 // Un valor que no sea una categoría (enlace viejo o mal escrito) muestra todo.
-function leerFiltro(valor: string | null): Filtro {
-  return CATEGORIAS.some((c) => c.id === valor) ? (valor as Categoria) : "todo";
+function leerFiltro(carta: DatosCarta, valor: string | null): Filtro {
+  return valor && carta.categorias.some((c) => c.id === valor) ? valor : "todo";
 }
 
 // El filtro vive en la URL (?categoria=brasa): se puede compartir, sobrevive a
 // una recarga y el botón atrás del navegador vuelve al anterior.
-export function Carta() {
+export function Carta({ carta }: { carta: DatosCarta }) {
   return (
     // La página es estática: hasta que el navegador lee la URL se ve la carta entera.
-    <Suspense fallback={<ListaCarta filtro="todo" onCambiar={() => {}} />}>
-      <CartaConFiltro />
+    <Suspense
+      fallback={
+        <ListaCarta carta={carta} filtro="todo" onCambiar={() => {}} />
+      }
+    >
+      <CartaConFiltro carta={carta} />
     </Suspense>
   );
 }
 
-function CartaConFiltro() {
-  const filtro = leerFiltro(useSearchParams().get("categoria"));
+function CartaConFiltro({ carta }: { carta: DatosCarta }) {
+  const filtro = leerFiltro(carta, useSearchParams().get("categoria"));
 
   function cambiar(nuevo: Filtro) {
     if (nuevo === filtro) return;
@@ -46,22 +45,25 @@ function CartaConFiltro() {
     );
   }
 
-  return <ListaCarta filtro={filtro} onCambiar={cambiar} />;
+  return <ListaCarta carta={carta} filtro={filtro} onCambiar={cambiar} />;
 }
 
 function ListaCarta({
+  carta,
   filtro,
   onCambiar,
 }: {
+  carta: DatosCarta;
   filtro: Filtro;
   onCambiar: (filtro: Filtro) => void;
 }) {
-  const secciones = CATEGORIAS.filter(
-    (c) => filtro === "todo" || c.id === filtro,
-  ).map((c) => ({
-    ...c,
-    platos: PLATOS.filter((p) => p.categoria === c.id),
-  }));
+  const opciones = [{ id: "todo", nombre: "Todo" }, ...carta.categorias];
+  const secciones = carta.categorias
+    .filter((c) => filtro === "todo" || c.id === filtro)
+    .map((c) => ({
+      ...c,
+      platos: carta.platos.filter((p) => p.categoria === c.id),
+    }));
 
   const total = secciones.reduce((n, s) => n + s.platos.length, 0);
 
@@ -69,7 +71,7 @@ function ListaCarta({
     <>
       <div className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 py-3 sm:mx-0 sm:px-0">
         <FiltroCategorias
-          opciones={OPCIONES}
+          opciones={opciones}
           seleccionado={filtro}
           onCambiar={onCambiar}
         />

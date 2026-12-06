@@ -2,21 +2,21 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { PLATOS } from "@/data/carta";
+import type { Plato } from "@/data/carta";
 import { FOTOS_PLATOS } from "@/data/fotos";
 import { formatearPrecio } from "@/lib/precio";
 import { AccionPlato } from "./AccionPlato";
-
-const PLATOS_BRASA = PLATOS.filter(
-  (p) => p.categoria === "brasa" && FOTOS_PLATOS[p.id],
-);
 
 const flecha =
   "flex size-11 items-center justify-center rounded-full border border-avena/70 text-crema hover:border-crema active:bg-tabla focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:opacity-40 aria-disabled:hover:border-avena/70";
 
 // Carrusel con scroll-snap: se desliza con el dedo, con las flechas o, con el
 // foco en la pista, con las teclas de dirección. Nunca avanza solo.
-export function CarruselBrasa() {
+export function CarruselBrasa({ platos }: { platos: Plato[] }) {
+  // Solo los platos de la brasa que tienen foto
+  const platosBrasa = platos.filter(
+    (p) => p.categoria === "brasa" && FOTOS_PLATOS[p.id],
+  );
   const refPista = useRef<HTMLDivElement>(null);
   const [enInicio, setEnInicio] = useState(true);
   const [enFinal, setEnFinal] = useState(false);
@@ -97,7 +97,7 @@ export function CarruselBrasa() {
         className="-mx-4 mt-5 snap-x snap-mandatory overflow-x-auto scroll-px-4 px-4 pb-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema motion-safe:scroll-smooth sm:mx-0 sm:scroll-px-0 sm:px-0"
       >
         <ul className="flex gap-4">
-        {PLATOS_BRASA.map((plato) => {
+        {platosBrasa.map((plato) => {
           const foto = FOTOS_PLATOS[plato.id];
           return (
             <li

@@ -1,6 +1,5 @@
-import type { Categoria } from "@/data/carta";
-
-export type Filtro = Categoria | "todo";
+// El id de una categoría o «todo»
+export type Filtro = string;
 
 type Props = {
   opciones: { id: Filtro; nombre: string }[];

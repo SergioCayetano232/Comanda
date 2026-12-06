@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import type { Categoria } from "@/data/carta";
 
 // Grabados de línea dibujados a mano: contorno en crema, sombreado con
 // líneas paralelas y algún detalle en ámbar. Son decorativos.
-const DIBUJOS: Record<Categoria, ReactNode> = {
+// Una categoría nueva sin dibujo se muestra sin ilustración.
+const DIBUJOS: Record<string, ReactNode> = {
   // Pimiento de Padrón
   entrantes: (
     <>
@@ -59,7 +59,8 @@ const DIBUJOS: Record<Categoria, ReactNode> = {
   ),
 };
 
-export function Ilustracion({ categoria }: { categoria: Categoria }) {
+export function Ilustracion({ categoria }: { categoria: string }) {
+  if (!Object.hasOwn(DIBUJOS, categoria)) return null;
   return (
     <svg
       aria-hidden="true"
