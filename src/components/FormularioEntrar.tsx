@@ -1,0 +1,56 @@
+"use client";
+
+import { useActionState } from "react";
+import { entrar, type EstadoEntrar } from "@/app/cocina/acciones";
+
+const campo =
+  "mt-2 block h-14 w-full rounded-sm border border-avena/70 bg-tabla px-4 text-lg text-crema placeholder:text-avena/70 focus-visible:border-crema focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema";
+
+export function FormularioEntrar() {
+  const [estado, accion, enviando] = useActionState<EstadoEntrar, FormData>(entrar, {
+    error: null,
+  });
+
+  return (
+    <form action={accion} className="mt-8 space-y-6" noValidate>
+      <div>
+        <label htmlFor="email" className="text-lg">
+          Correo
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          spellCheck={false}
+          className={campo}
+        />
+      </div>
+      <div>
+        <label htmlFor="contrasena" className="text-lg">
+          Contraseña
+        </label>
+        <input
+          id="contrasena"
+          name="contrasena"
+          type="password"
+          autoComplete="current-password"
+          required
+          className={campo}
+        />
+      </div>
+      {/* Siempre presente para que el lector de pantalla anuncie el error */}
+      <p role="alert" className="font-bold text-crema empty:hidden">
+        {estado.error}
+      </p>
+      <button
+        type="submit"
+        disabled={enviando}
+        className="h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-70"
+      >
+        {enviando ? "Entrando…" : "Entrar"}
+      </button>
+    </form>
+  );
+}

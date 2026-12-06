@@ -18,11 +18,38 @@ const enlace =
 
 const NOMBRE_ESTADO: Record<EstadoPedido, string> = {
   pendiente_pago: "Confirmando el pago",
-  pagado: "Pagado",
+  pagado: "Pagado, en cola",
   en_preparacion: "En preparación",
   listo: "Listo para recoger",
   entregado: "Entregado",
   cancelado: "Cancelado",
+};
+
+const TEXTOS: Record<EstadoPedido, { titulo: string; texto: string }> = {
+  pendiente_pago: {
+    titulo: "Estamos confirmando el pago",
+    texto: "Stripe todavía no nos ha avisado del pago. Esta página se actualiza sola.",
+  },
+  pagado: {
+    titulo: "Pedido confirmado",
+    texto: "Hemos recibido el pago. Esta página te dirá cuándo está listo.",
+  },
+  en_preparacion: {
+    titulo: "Lo estamos preparando",
+    texto: "Tu pedido ya está en la cocina. Esta página te dirá cuándo está listo.",
+  },
+  listo: {
+    titulo: "Listo para recoger",
+    texto: "Pasa por la barra y di el número de pedido.",
+  },
+  entregado: {
+    titulo: "Pedido entregado",
+    texto: "Gracias por tu pedido. Que aproveche.",
+  },
+  cancelado: {
+    titulo: "Este pedido está cancelado",
+    texto: "No se ha cobrado nada. Tu carrito sigue guardado.",
+  },
 };
 
 type Props = {
@@ -73,29 +100,16 @@ async function EstadoDelPedido({ searchParams }: Props) {
 
       {/* role="status": al actualizarse, el lector de pantalla anuncia el cambio */}
       <div role="status">
-        {estado === "pendiente_pago" ? (
-          <>
-            <h1 className={titulo}>Estamos confirmando el pago</h1>
-            <p className="mt-6">
-              Stripe todavía no nos ha avisado del pago. Esta página se actualiza sola.
-            </p>
-          </>
-        ) : estado === "cancelado" ? (
-          <>
-            <h1 className={titulo}>Este pedido está cancelado</h1>
-            <p className="mt-6">No se ha cobrado nada. Tu carrito sigue guardado.</p>
-          </>
-        ) : (
-          <>
-            <h1 className={titulo}>Pedido confirmado</h1>
-            <p className="mt-6">
-              Hemos recibido el pago. Di el número de pedido al recogerlo.
-            </p>
-          </>
-        )}
+        <h1 className={titulo}>{TEXTOS[estado].titulo}</h1>
+        <p className="mt-6">{TEXTOS[estado].texto}</p>
       </div>
 
-      {estado === "pendiente_pago" && <ActualizarEstado automatico />}
+      {/* Mientras Stripe avisa del pago, cada 3 s durante un minuto; después,
+          mientras la cocina lo prepara, cada 15 s hasta que se entrega. */}
+      {estado === "pendiente_pago" && <ActualizarEstado cadaMs={3000} veces={20} />}
+      {["pagado", "en_preparacion", "listo"].includes(estado) && (
+        <ActualizarEstado cadaMs={15_000} />
+      )}
 
       <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
         <dt className="text-avena">Número de pedido</dt>

@@ -3,25 +3,29 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-const CADA_MS = 3000;
-const INTENTOS = 20;
-
-// Vuelve a pedir la página al servidor para leer el estado del pedido. Con
-// «automatico», lo hace sola cada 3 segundos durante un minuto, mientras Stripe
-// avisa del pago; después queda el botón.
-export function ActualizarEstado({ automatico = false }: { automatico?: boolean }) {
+// Vuelve a pedir la página al servidor para leer el estado del pedido.
+// Con «cadaMs», lo hace sola cada cierto tiempo (como mucho «veces» veces) y
+// se para mientras la pestaña no está visible. Siempre queda el botón.
+export function ActualizarEstado({
+  cadaMs,
+  veces = Infinity,
+}: {
+  cadaMs?: number;
+  veces?: number;
+}) {
   const router = useRouter();
 
   useEffect(() => {
-    if (!automatico) return;
-    let intentos = 0;
+    if (!cadaMs) return;
+    let hechas = 0;
     const id = setInterval(() => {
-      intentos++;
+      if (document.visibilityState !== "visible") return;
+      hechas++;
       router.refresh();
-      if (intentos >= INTENTOS) clearInterval(id);
-    }, CADA_MS);
+      if (hechas >= veces) clearInterval(id);
+    }, cadaMs);
     return () => clearInterval(id);
-  }, [automatico, router]);
+  }, [cadaMs, veces, router]);
 
   return (
     <button
