@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ActualizarEstado } from "@/components/ActualizarEstado";
+import { Pie } from "@/components/Pie";
 import { VaciarCarrito } from "@/components/VaciarCarrito";
 import { leerPedidoDeSesion, type EstadoPedido } from "@/lib/pedidos";
 import { formatearPrecio } from "@/lib/precio";
@@ -61,13 +62,16 @@ type Props = {
 // da el pedido por pagado.
 export default function PedidoConfirmadoPage({ searchParams }: Props) {
   return (
-    <main id="contenido" className="mx-auto w-full max-w-2xl px-4 pt-12 pb-16">
-      <p className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
-      {/* La URL solo se conoce al pedir la página: lo de dentro se genera entonces */}
-      <Suspense fallback={<h1 className={titulo}>Consultando tu pedido…</h1>}>
-        <EstadoDelPedido searchParams={searchParams} />
-      </Suspense>
-    </main>
+    <>
+      <main id="contenido" className="mx-auto w-full max-w-2xl px-4 pt-12 pb-16">
+        <p className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
+        {/* La URL solo se conoce al pedir la página: lo de dentro se genera entonces */}
+        <Suspense fallback={<h1 className={titulo}>Consultando tu pedido…</h1>}>
+          <EstadoDelPedido searchParams={searchParams} />
+        </Suspense>
+      </main>
+      <Pie />
+    </>
   );
 }
 

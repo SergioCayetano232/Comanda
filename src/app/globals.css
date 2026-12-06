@@ -33,7 +33,15 @@ html {
 
 body {
   overflow-x: clip;
-  background: var(--color-madera);
+  /* Brillo cálido muy suave arriba, como la luz de la brasa. Fijo: no se anima. */
+  background:
+    radial-gradient(
+      ellipse 90% 38rem at 50% 0,
+      color-mix(in srgb, var(--color-ascua) 9%, transparent),
+      transparent 70%
+    )
+    no-repeat,
+    var(--color-madera);
   color: var(--color-crema);
   font-family: var(--font-sans), system-ui, sans-serif;
   /* Alegreya Sans tiene la x baja: un punto más que el tamaño por defecto */
@@ -97,18 +105,40 @@ p {
   animation: subir var(--duracion, 11s) ease-out var(--retraso, 0s) infinite;
 }
 
+/* Humo sobre las brasas: sube despacio, crece y se desvanece. */
+@keyframes humear {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10%, 0) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--deriva, 0), -45%, 0) scale(1.35);
+  }
+}
+
+.humo {
+  opacity: 0;
+  animation: humear var(--duracion, 20s) ease-out var(--retraso, 0s) infinite;
+}
+
 /* Fuera de pantalla no se anima nada */
 [data-pausado] .ascua,
-[data-pausado] .chispa {
+[data-pausado] .chispa,
+[data-pausado] .humo {
   animation-play-state: paused;
 }
 
-/* Pausadas con el botón de la cabecera: quietas y sin chispas */
+/* Pausadas con el botón de la cabecera: quietas, sin chispas ni humo */
 [data-ascuas="pausa"] .ascua {
   animation: none;
   opacity: 0.5;
 }
-[data-ascuas="pausa"] .chispa {
+[data-ascuas="pausa"] .chispa,
+[data-ascuas="pausa"] .humo {
   display: none;
 }
 
@@ -118,7 +148,30 @@ p {
     animation: none;
     opacity: 0.5;
   }
-  header:not([data-ascuas="activa"]) .chispa {
+  header:not([data-ascuas="activa"]) .chispa,
+  header:not([data-ascuas="activa"]) .humo {
     display: none;
+  }
+}
+
+/* Entrada de la cabecera: el título letra a letra y después lo demás.
+   Una sola vez, corta, y nada con «reducir movimiento». */
+@keyframes asomar {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.35em, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letra {
+    animation: asomar 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.15s + var(--i, 0) * 45ms);
+  }
+  .aparecer {
+    animation: asomar 0.7s ease-out 0.1s both;
+  }
+  .aparecer-tarde {
+    animation-delay: 0.9s;
   }
 }

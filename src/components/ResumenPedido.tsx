@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/precio";
 
-// Barra fija abajo con las unidades y el total. La región role="status" existe
+// Barra fija abajo con las unidades y el total, en pantallas estrechas (en las
+// anchas está el panel de la derecha). La región role="status" existe
 // siempre para que el lector de pantalla anuncie cada cambio del total.
 export function ResumenPedido() {
   const { unidades, total } = useCarrito();
@@ -14,8 +15,8 @@ export function ResumenPedido() {
       role="status"
       className={
         unidades > 0
-          ? "fixed inset-x-0 bottom-0 z-20 bg-ambar pb-[env(safe-area-inset-bottom)]"
-          : "sr-only"
+          ? "fixed inset-x-0 bottom-0 z-20 bg-ambar pb-[env(safe-area-inset-bottom)] lg:hidden"
+          : "sr-only lg:hidden"
       }
     >
       {unidades > 0 && (

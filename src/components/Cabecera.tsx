@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react";
 import { FOTO_CABECERA } from "@/data/fotos";
 import { cambiarAscuas, useAscuas } from "@/lib/ascuas";
 import { Ascuas } from "./Ascuas";
+import { Humo } from "./Humo";
+import { TituloLetras } from "./TituloLetras";
 
 // Parallax suave: la foto se desplaza a un 30 % de la velocidad del scroll.
 // Solo mueve transform, solo mientras la cabecera está en pantalla y nunca
@@ -55,7 +57,8 @@ export function Cabecera() {
     <header
       ref={refCabecera}
       data-ascuas={ascuas ?? undefined}
-      className="relative isolate flex min-h-[26rem] items-end overflow-hidden sm:min-h-[32rem]"
+      // En el móvil, algo menos que la pantalla para que se vea que la carta sigue debajo
+      className="relative isolate flex min-h-[85svh] items-end overflow-hidden sm:min-h-svh"
     >
       {/* Más alta que la cabecera para que el desplazamiento no deje huecos */}
       <div
@@ -74,16 +77,37 @@ export function Cabecera() {
         />
         {/* Tinte sólido muy ligero: apaga las zonas claras del suelo en pantallas anchas */}
         <div className="absolute inset-0 bg-madera/30" />
+        <Humo />
         <Ascuas />
       </div>
 
-      {/* Velo sólido bajo el texto: el título se lee igual sea cual sea la zona de la foto */}
-      <div className="w-full border-t-[3px] border-double border-filete bg-madera/85">
-        <div className="mx-auto max-w-2xl px-4 pt-5 pb-6">
-          <h1 className="font-serif text-5xl font-medium">Taberna La Brasa</h1>
-          <p className="mt-2 font-versalitas text-lg text-avena">
-            Carta para recoger
+      {/* Oscurece la parte de abajo para que el título se funda con la página */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-madera via-madera/70 to-transparent"
+      />
+
+      <div className="w-full">
+        <div className="mx-auto max-w-6xl px-4 pb-10 sm:pb-16">
+          <p className="aparecer font-versalitas text-lg text-ambar sm:text-xl">
+            Carnes y pescados al carbón de encina
           </p>
+          <TituloLetras
+            texto="Taberna La Brasa"
+            className="mt-2 font-serif text-6xl leading-[0.95] font-medium text-balance [text-shadow:0_2px_24px_rgb(28_19_13/0.8)] sm:text-8xl lg:text-9xl"
+          />
+          <div className="aparecer aparecer-tarde mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-[3px] border-double border-filete pt-5">
+            <p className="font-versalitas text-lg text-avena">Carta para recoger</p>
+            <a
+              href="#contenido"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+            >
+              Ver la carta
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4">
+                <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 

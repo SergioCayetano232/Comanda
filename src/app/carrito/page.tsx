@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Pedido } from "@/components/Pedido";
+import { Pie } from "@/components/Pie";
 import { ProveedorCarta } from "@/lib/carta-cliente";
 import { obtenerCarta } from "@/lib/carta-servidor";
 
@@ -19,6 +20,7 @@ export default async function CarritoPage() {
       >
         <Pedido />
       </main>
+      <Pie />
     </ProveedorCarta>
   );
 }
