@@ -53,8 +53,21 @@ type Fila = {
   estado: EstadoCocina;
   total_centimos: number;
   pagado_en: string;
-  lineas_pedido: { id: string; nombre: string; cantidad: number }[];
+  lineas_pedido: {
+    id: string;
+    nombre: string;
+    cantidad: number;
+    platos: { orden: number; categorias: { orden: number } | null } | null;
+  }[];
 };
+
+// Posición de la línea en la carta: primero la categoría, luego el plato. Si
+// no se encuentra el plato (no debería pasar), la línea va al final.
+const SIN_ORDEN = [Infinity, Infinity] as const;
+function posicionEnCarta(l: Fila["lineas_pedido"][number]): readonly [number, number] {
+  if (!l.platos?.categorias) return SIN_ORDEN;
+  return [l.platos.categorias.orden, l.platos.orden];
+}
 
 function aPedido(f: Fila): PedidoCocina {
   return {
@@ -63,23 +76,33 @@ function aPedido(f: Fila): PedidoCocina {
     estado: f.estado,
     total: f.total_centimos,
     pagadoEn: f.pagado_en,
-    lineas: [...f.lineas_pedido].sort((a, b) => a.nombre.localeCompare(b.nombre, "es")),
+    lineas: [...f.lineas_pedido]
+      .sort((a, b) => {
+        const [ca, pa] = posicionEnCarta(a);
+        const [cb, pb] = posicionEnCarta(b);
+        return ca - cb || pa - pb || a.nombre.localeCompare(b.nombre, "es");
+      })
+      .map(({ id, nombre, cantidad }) => ({ id, nombre, cantidad })),
   };
 }
 
-// Pedidos pagados hoy, por hora de pago. Se leen con la sesión del personal:
-// el RLS solo deja ver pedidos pagados en adelante y no da emails ni precios
-// de las líneas.
+// Pedidos pagados hoy, por hora de pago, con las líneas en el orden de la
+// carta. Se leen con la sesión del personal: el RLS solo deja ver pedidos
+// pagados en adelante y no da emails ni precios de las líneas.
 export async function leerPedidosDeHoy(): Promise<PedidoCocina[]> {
   const supabase = await crearClienteSesion();
   const { data, error } = await supabase
     .from("pedidos")
-    .select("id, estado, total_centimos, pagado_en, lineas_pedido (id, nombre, cantidad)")
+    .select(
+      "id, estado, total_centimos, pagado_en, lineas_pedido (id, nombre, cantidad, platos (orden, categorias (orden)))",
+    )
     .in("estado", ["pagado", "en_preparacion", "listo", "entregado"])
     .gte("pagado_en", inicioDeHoyEnMadrid())
     .order("pagado_en", { ascending: true });
   if (error) throw new Error(`No se pudieron leer los pedidos: ${error.message}`);
-  return (data as Fila[]).map(aPedido);
+  // Sin tipos generados, supabase-js supone listas en las relaciones; línea →
+  // plato → categoría es de muchos a uno y PostgREST devuelve un objeto.
+  return (data as unknown as Fila[]).map(aPedido);
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
