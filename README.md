@@ -41,7 +41,13 @@ Todas las fotos se usan con la licencia gratuita de [Pexels](https://www.pexels.
 
 | Archivo | Autor | Foto | Web |
 | --- | --- | --- | --- |
-| `cabecera.jpg` | Andrej Zeman | [Brasas en una parrilla de carbón](https://www.pexels.com/photo/grilling-meat-on-a-charcoal-grill-5533764/) | Pexels |
+| `cabecera.jpg`, `cabecera-vertical.jpg` | Andrej Zeman | [Brasas en una parrilla de carbón](https://www.pexels.com/photo/grilling-meat-on-a-charcoal-grill-5533764/) | Pexels |
+| `recomendado.jpg` | Dadan Ramdani | [Chuletón sobre tabla de madera](https://www.pexels.com/photo/grilled-meat-on-a-cutting-board-27772885/) | Pexels |
+| `franja-entrantes.jpg` | Torsten Dettlaff | [Embutido, pan y aceitunas sobre pizarra](https://www.pexels.com/photo/meat-and-bread-slices-on-top-of-black-table-59524/) | Pexels |
+| `franja-brasa.jpg` | Craig Dennis | [Brochetas sobre el carbón](https://www.pexels.com/photo/closeup-photo-of-barbecues-899237/) | Pexels |
+| `franja-bocadillos.jpg` | Nano Erdozain | [Bocadillo de jamón y queso](https://www.pexels.com/photo/close-up-of-a-sandwich-25048970/) | Pexels |
+| `franja-postres.jpg` | Teresa Jang | [Flan con caramelo](https://www.pexels.com/photo/spanish-flan-dessert-18089587/) | Pexels |
+| `franja-bebidas.jpg` | tom davis | [Tabla de cañas sobre madera](https://www.pexels.com/photo/craft-beer-sampler-on-rustic-wooden-table-30224702/) | Pexels |
 | `chuleton.jpg` | René Roa | [Chuletón sobre la llama](https://www.pexels.com/photo/meat-with-bone-on-a-flaming-grill-12261087/) | Pexels |
 | `costillas.jpg` | Julia Filirovska | [Costillas en la parrilla](https://www.pexels.com/photo/meat-grilling-on-barbe-8250286/) | Pexels |
 | `pollo.jpg` | Diana | [Pollo a la parrilla de noche](https://www.pexels.com/photo/grilled-chicken-wings-on-barbecue-at-night-35382694/) | Pexels |

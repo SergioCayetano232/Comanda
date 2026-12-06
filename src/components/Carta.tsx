@@ -3,7 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import type { Carta as DatosCarta } from "@/data/carta";
+import { FOTOS_FRANJAS } from "@/data/fotos";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
+import { Franja } from "./Franja";
 import { Ilustracion } from "./Ilustracion";
 import { Ornamento } from "./Ornamento";
 import { PlatoItem } from "./PlatoItem";
@@ -81,27 +83,37 @@ function ListaCarta({
         {total} platos
       </p>
 
-      {secciones.map((seccion, i) => (
-        <section
-          key={seccion.id}
-          aria-labelledby={`sec-${seccion.id}`}
-          className="mt-10"
-        >
-          {i > 0 && <Ornamento className="mb-10" />}
+      {secciones.map((seccion, i) => {
+        const franja = FOTOS_FRANJAS[seccion.id];
+        const titulo = (
           <h2
             id={`sec-${seccion.id}`}
-            className="group flex items-end gap-3 border-b-[3px] border-double border-filete pb-2 font-versalitas text-3xl font-medium text-ambar"
+            className={`group flex items-end gap-3 font-versalitas font-medium text-ambar ${
+              franja
+                ? "text-4xl [text-shadow:0_2px_16px_rgb(28_19_13/0.9)] sm:text-5xl"
+                : "border-b-[3px] border-double border-filete pb-2 text-3xl"
+            }`}
           >
             <Ilustracion categoria={seccion.id} />
             {seccion.nombre}
           </h2>
-          <ul className="divide-y divide-filete">
-            {seccion.platos.map((plato) => (
-              <PlatoItem key={plato.id} plato={plato} />
-            ))}
-          </ul>
-        </section>
-      ))}
+        );
+        return (
+          <section
+            key={seccion.id}
+            aria-labelledby={`sec-${seccion.id}`}
+            className={franja ? "mt-12" : "mt-10"}
+          >
+            {i > 0 && !franja && <Ornamento className="mb-10" />}
+            {franja ? <Franja foto={franja}>{titulo}</Franja> : titulo}
+            <ul className="divide-y divide-filete">
+              {seccion.platos.map((plato) => (
+                <PlatoItem key={plato.id} plato={plato} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </>
   );
 }

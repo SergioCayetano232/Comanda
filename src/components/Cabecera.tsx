@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
-import { FOTO_CABECERA } from "@/data/fotos";
+import { FOTO_CABECERA, FOTO_CABECERA_VERTICAL } from "@/data/fotos";
 import { cambiarAscuas, useAscuas } from "@/lib/ascuas";
 import { Ascuas } from "./Ascuas";
 import { Humo } from "./Humo";
@@ -12,6 +12,30 @@ import { TituloLetras } from "./TituloLetras";
 // Solo mueve transform, solo mientras la cabecera está en pantalla y nunca
 // con «reducir movimiento».
 const FACTOR = 0.3;
+
+// Dos recortes de la misma foto: apaisado (2:1) y vertical (3:4) para
+// pantallas más altas que anchas, donde el apaisado se vería muy ampliado.
+// «sizes» es el ancho al que se ve con object-cover en una capa del 130 % del
+// alto de la cabecera: así el navegador elige el tamaño justo.
+const { props: apaisada } = getImageProps({
+  src: FOTO_CABECERA,
+  alt: "",
+  fill: true,
+  placeholder: "blur",
+  sizes: "(min-aspect-ratio: 2/1) 100vw, 260vh",
+  loading: "eager",
+  fetchPriority: "high",
+});
+const {
+  props: { srcSet: srcSetVertical, sizes: sizesVertical },
+} = getImageProps({
+  src: FOTO_CABECERA_VERTICAL,
+  alt: "",
+  fill: true,
+  // 3/4 del alto de la capa (130 % de la cabecera, que es el 85 % de la
+  // pantalla en el móvil y el 100 % desde sm)
+  sizes: "(min-width: 640px) 98vh, 83vh",
+});
 
 export function Cabecera() {
   const ascuas = useAscuas();
@@ -66,15 +90,14 @@ export function Cabecera() {
         className="absolute inset-x-0 -top-[10%] -z-10 h-[130%] will-change-transform"
       >
         {/* Foto de ambiente: alt vacío para que el lector de pantalla pase directo al título */}
-        <Image
-          src={FOTO_CABECERA}
-          alt=""
-          fill
-          preload
-          placeholder="blur"
-          sizes="100vw"
-          className="object-cover"
-        />
+        <picture>
+          <source
+            media="(max-aspect-ratio: 1/1)"
+            srcSet={srcSetVertical}
+            sizes={sizesVertical}
+          />
+          <img {...apaisada} alt="" className="object-cover" />
+        </picture>
         {/* Tinte sólido muy ligero: apaga las zonas claras del suelo en pantallas anchas */}
         <div className="absolute inset-0 bg-madera/30" />
         <Humo />
