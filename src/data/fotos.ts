@@ -1,17 +1,33 @@
 import type { StaticImageData } from "next/image";
-import cabecera from "../../public/fotos/cabecera.jpg";
+import agua from "../../public/fotos/agua.jpg";
+import bravas from "../../public/fotos/bravas.jpg";
 import cabeceraVertical from "../../public/fotos/cabecera-vertical.jpg";
+import cabecera from "../../public/fotos/cabecera.jpg";
+import calamares from "../../public/fotos/calamares.jpg";
+import cana from "../../public/fotos/cana.jpg";
 import chorizo from "../../public/fotos/chorizo.jpg";
 import chuleton from "../../public/fotos/chuleton.jpg";
 import costillas from "../../public/fotos/costillas.jpg";
-import pollo from "../../public/fotos/pollo.jpg";
+import croquetas from "../../public/fotos/croquetas.jpg";
+import flan from "../../public/fotos/flan.jpg";
 import franjaBebidas from "../../public/fotos/franja-bebidas.jpg";
 import franjaBocadillos from "../../public/fotos/franja-bocadillos.jpg";
 import franjaBrasa from "../../public/fotos/franja-brasa.jpg";
 import franjaEntrantes from "../../public/fotos/franja-entrantes.jpg";
 import franjaPostres from "../../public/fotos/franja-postres.jpg";
+import jamon from "../../public/fotos/jamon.jpg";
+import pepito from "../../public/fotos/pepito.jpg";
+import pimientos from "../../public/fotos/pimientos.jpg";
+import pina from "../../public/fotos/pina.jpg";
+import pollo from "../../public/fotos/pollo.jpg";
+import provoleta from "../../public/fotos/provoleta.jpg";
 import pulpo from "../../public/fotos/pulpo.jpg";
 import recomendado from "../../public/fotos/recomendado.jpg";
+import refresco from "../../public/fotos/refresco.jpg";
+import tartaQueso from "../../public/fotos/tarta-queso.jpg";
+import tomate from "../../public/fotos/tomate.jpg";
+import vegetal from "../../public/fotos/vegetal.jpg";
+import vino from "../../public/fotos/vino.jpg";
 
 // Importadas de forma estática: Next conoce su tamaño y genera el desenfoque de carga.
 export type Foto = { src: StaticImageData; alt: string };
@@ -43,6 +59,70 @@ export const FOTOS_PLATOS: Record<string, Foto> = {
   "pulpo-brasa": {
     src: pulpo,
     alt: "Tentáculo de pulpo sobre la parrilla, con la llama debajo",
+  },
+  "croquetas-jamon": {
+    src: croquetas,
+    alt: "Croquetas doradas con un cuenco de salsa",
+  },
+  "patatas-bravas": {
+    src: bravas,
+    alt: "Patatas bravas con salsa y guindilla en un cuenco azul",
+  },
+  "pimientos-padron": {
+    src: pimientos,
+    alt: "Pimientos de Padrón fritos con sal gruesa",
+  },
+  provoleta: {
+    src: provoleta,
+    alt: "Queso fundido en sartén de hierro con tomates cherry y pan",
+  },
+  "ensalada-tomate": {
+    src: tomate,
+    alt: "Tomate en rodajas con bonito, cebolla morada y guindillas",
+  },
+  "bocadillo-calamares": {
+    src: calamares,
+    alt: "Bocadillo de calamares con hojas verdes en la barra de un bar",
+  },
+  "pepito-ternera": {
+    src: pepito,
+    alt: "Bocadillo de carne en pan de barra sobre una tabla de madera",
+  },
+  "bocadillo-lomo": {
+    src: jamon,
+    alt: "Bocadillo de jamón en pan tostado con un vasito de tomate rallado",
+  },
+  "bocadillo-vegetal": {
+    src: vegetal,
+    alt: "Bocadillo de calabacín y tomate en pan tostado",
+  },
+  "tarta-queso": {
+    src: tartaQueso,
+    alt: "Porción de tarta de queso tostada con mermelada de frutos rojos",
+  },
+  "flan-casero": {
+    src: flan,
+    alt: "Flan con caramelo y una cuchara",
+  },
+  "pina-brasa": {
+    src: pina,
+    alt: "Rodajas de piña asada con nata y grosellas",
+  },
+  cana: {
+    src: cana,
+    alt: "Caña de cerveza con espuma sobre una barra de madera",
+  },
+  "vino-tinto": {
+    src: vino,
+    alt: "Copa de vino tinto sobre madera",
+  },
+  agua: {
+    src: agua,
+    alt: "Vaso de agua con hielo sobre una mesa de madera al sol",
+  },
+  refresco: {
+    src: refresco,
+    alt: "Vaso de refresco de cola con hielo",
   },
 };
 
