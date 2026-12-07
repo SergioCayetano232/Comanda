@@ -70,19 +70,6 @@ export function Pedido() {
         href="/"
         className={`inline-flex min-h-11 items-center text-avena ${enlace}`}
       >
-        {/* Flecha dibujada y separada del texto, que es lo que se lee */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          className="mr-2 size-4 shrink-0"
-        >
-          <path
-            d="M13 8H3m4-4L3 8l4 4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
         Volver a la carta
       </Link>
       <h1

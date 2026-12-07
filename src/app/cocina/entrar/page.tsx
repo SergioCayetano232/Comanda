@@ -3,7 +3,7 @@ import { BotonDemo, FormularioEntrar } from "@/components/FormularioEntrar";
 import { leerCuentaDemo } from "@/lib/demo";
 
 export const metadata: Metadata = {
-  title: "Entrar · Cocina · Taberna La Brasa",
+  title: "Entrar en la cocina de Taberna La Brasa",
   robots: { index: false },
 };
 
@@ -17,7 +17,6 @@ export default function EntrarCocinaPage() {
       <h1 className="mt-2 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium">
         Cocina
       </h1>
-      <p className="mt-6 text-avena">Entrada solo para el personal.</p>
 
       {/* Solo si están las variables de la cuenta demo */}
       {demo && (
@@ -32,7 +31,8 @@ export default function EntrarCocinaPage() {
             Cuenta de demostración
           </h2>
           <p className="mt-2">
-            Para ver el panel de cocina sin ser del personal.
+            Para ver el panel sin ser del personal. Es compartida: otros
+            visitantes pueden avanzar los mismos pedidos.
           </p>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             <dt className="text-avena">Correo</dt>
@@ -40,9 +40,6 @@ export default function EntrarCocinaPage() {
             <dt className="text-avena">Contraseña</dt>
             <dd className="font-bold break-all select-all">{demo.contrasena}</dd>
           </dl>
-          <p className="mt-4 text-sm text-avena">
-            Es compartida: otros visitantes pueden avanzar los mismos pedidos.
-          </p>
           <BotonDemo />
         </section>
       )}

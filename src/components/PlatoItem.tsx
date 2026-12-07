@@ -13,7 +13,7 @@ export function PlatoItem({ plato }: { plato: Plato }) {
       {/* Brillo cálido detrás de la fila al pasar el ratón: solo cambia la opacidad */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-3 inset-y-1 -z-10 rounded-sm bg-[radial-gradient(ellipse_70%_90%_at_12%_50%,rgb(242_137_59/0.13),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+        className="pointer-events-none absolute -inset-x-3 inset-y-1 -z-10 rounded-sm bg-(image:--brillo-plato) opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
       />
       {foto && (
         // El zoom se queda dentro del marco gracias a overflow-hidden.

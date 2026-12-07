@@ -6,7 +6,7 @@ import { comprobarAcceso, leerPedidosDeHoy } from "@/lib/cocina";
 import { salir } from "./acciones";
 
 export const metadata: Metadata = {
-  title: "Cocina · Taberna La Brasa",
+  title: "Cocina de Taberna La Brasa",
   robots: { index: false },
 };
 

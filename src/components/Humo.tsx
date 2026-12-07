@@ -19,7 +19,7 @@ export function Humo() {
       {VOLUTAS.map((v, i) => (
         <span
           key={i}
-          className="humo absolute aspect-square rounded-full bg-[radial-gradient(closest-side,rgb(239_229_210/0.16),rgb(239_229_210/0.06)_55%,transparent)]"
+          className="humo absolute aspect-square rounded-full bg-(image:--humo)"
           style={
             {
               left: `${v.x - v.t / 2}%`,

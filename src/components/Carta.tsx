@@ -119,7 +119,7 @@ function ListaCarta({
                 id={`sec-${seccion.id}`}
                 className={`group flex items-end gap-3 font-versalitas font-medium text-ambar ${
                   franja
-                    ? "text-4xl [text-shadow:0_2px_16px_rgb(28_19_13/0.9)] sm:text-5xl"
+                    ? "text-4xl text-shadow-franja sm:text-5xl"
                     : "border-b-[3px] border-double border-filete pb-2 text-3xl"
                 }`}
               >

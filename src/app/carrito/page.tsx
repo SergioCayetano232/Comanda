@@ -5,7 +5,7 @@ import { ProveedorCarta } from "@/lib/carta-cliente";
 import { obtenerCarta } from "@/lib/carta-servidor";
 
 export const metadata: Metadata = {
-  title: "Tu pedido · Taberna La Brasa",
+  title: "Tu pedido en Taberna La Brasa",
 };
 
 export default async function CarritoPage() {

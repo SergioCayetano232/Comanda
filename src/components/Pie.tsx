@@ -3,8 +3,8 @@ import { Ornamento } from "./Ornamento";
 // Pie de las páginas públicas, como el final de una carta impresa. La taberna
 // es inventada (proyecto de portafolio): horario, dirección y teléfono también.
 const HORARIO = [
-  { dias: "Martes a jueves", horas: "13:00–16:00 · 20:00–23:30" },
-  { dias: "Viernes y sábado", horas: "13:00–16:30 · 20:00–00:30" },
+  { dias: "Martes a jueves", horas: "13:00–16:00 y 20:00–23:30" },
+  { dias: "Viernes y sábado", horas: "13:00–16:30 y 20:00–00:30" },
   { dias: "Domingo", horas: "13:00–17:00" },
   { dias: "Lunes", horas: "Cerrado" },
 ];
@@ -62,7 +62,7 @@ export function Pie({ className = "" }: { className?: string }) {
         </div>
 
         <p className="mt-12 border-t border-filete pt-6 text-sm text-avena">
-          Restaurante ficticio · proyecto de portafolio. Los pagos son de prueba.
+          Restaurante ficticio, proyecto de portafolio. Los pagos son de prueba.
         </p>
       </div>
     </footer>

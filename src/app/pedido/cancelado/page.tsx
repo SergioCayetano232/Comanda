@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Pie } from "@/components/Pie";
 
 export const metadata: Metadata = {
-  title: "Pago cancelado · Taberna La Brasa",
+  title: "Pago cancelado en Taberna La Brasa",
   robots: { index: false },
 };
 

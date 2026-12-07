@@ -8,7 +8,7 @@ import { leerPedidoDeSesion, type EstadoPedido } from "@/lib/pedidos";
 import { formatearPrecio } from "@/lib/precio";
 
 export const metadata: Metadata = {
-  title: "Tu pedido · Taberna La Brasa",
+  title: "Tu pedido en Taberna La Brasa",
   robots: { index: false },
 };
 

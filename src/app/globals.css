@@ -11,9 +11,34 @@
   /* Solo para el brillo de las ascuas de la cabecera */
   --color-ascua: #f2893b;
 
+  /* Sombras de los recuadros y de los títulos sobre foto */
+  --shadow-panel: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.6);
+  --text-shadow-titulo: 0 2px 24px rgb(28 19 13 / 0.8);
+  --text-shadow-franja: 0 2px 16px rgb(28 19 13 / 0.9);
+
   --font-serif: var(--font-alegreya);
   --font-versalitas: var(--font-alegreya-sc);
   --font-sans: var(--font-alegreya-sans);
+}
+
+/* Brillos y humo, hechos con la ascua (242 137 59) y la crema (239 229 210) */
+:root {
+  --brillo-portada: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgb(242 137 59 / 0.1),
+    transparent 75%
+  );
+  --brillo-plato: radial-gradient(
+    ellipse 70% 90% at 12% 50%,
+    rgb(242 137 59 / 0.13),
+    transparent 75%
+  );
+  --humo: radial-gradient(
+    closest-side,
+    rgb(239 229 210 / 0.16),
+    rgb(239 229 210 / 0.06) 55%,
+    transparent
+  );
 }
 
 html {

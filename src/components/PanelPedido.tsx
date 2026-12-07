@@ -23,7 +23,7 @@ export function PanelPedido() {
 
   return (
     <aside aria-labelledby="titulo-panel" className="hidden lg:block">
-      <div className="sticky top-6 mt-10 flex max-h-[calc(100svh-3rem)] flex-col rounded-sm border border-filete bg-tabla/80 shadow-[0_1.5rem_3rem_-1rem_rgb(0_0_0/0.6)]">
+      <div className="sticky top-6 mt-10 flex max-h-[calc(100svh-3rem)] flex-col rounded-sm border border-filete bg-tabla/80 shadow-panel">
         <div className="px-6 pt-6">
           <h2
             id="titulo-panel"
@@ -95,7 +95,7 @@ export function PanelPedido() {
             <div className="border-t-[3px] border-double border-filete px-6 pt-4 pb-6">
               <p className="flex items-baseline justify-between gap-3">
                 <span>
-                  Total ·{" "}
+                  Total de{" "}
                   <span
                     ref={refContador}
                     data-destino-pedido="contador"

@@ -20,7 +20,7 @@ const alegreyaSans = Alegreya_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Taberna La Brasa · Pedidos online",
+  title: "Taberna La Brasa: pedidos para recoger",
   description:
     "Carta de Taberna La Brasa: pide carnes a la brasa, bocadillos y postres para recoger.",
 };

@@ -112,25 +112,21 @@ export function Cabecera() {
 
       <div className="w-full">
         <div className="mx-auto max-w-6xl px-4 pb-10 sm:pb-16">
-          <p className="aparecer font-versalitas text-lg text-ambar sm:text-xl">
-            Carnes y pescados al carbón de encina
-          </p>
           <TituloLetras
             texto="Taberna La Brasa"
             // Es el nombre: el traductor del navegador no lo toca
             translate="no"
-            className="mt-2 font-serif text-6xl leading-[0.95] font-medium text-balance [text-shadow:0_2px_24px_rgb(28_19_13/0.8)] sm:text-8xl lg:text-9xl"
+            className="font-serif text-6xl leading-[0.95] font-medium text-balance text-shadow-titulo sm:text-8xl lg:text-9xl"
           />
-          <div className="aparecer aparecer-tarde mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-[3px] border-double border-filete pt-5">
-            <p className="font-versalitas text-lg text-avena">Carta para recoger</p>
+          <p className="aparecer mt-4 max-w-3xl font-serif text-xl text-crema sm:text-2xl">
+            Carnes y pescados al carbón de encina, para recoger en la barra.
+          </p>
+          <div className="aparecer aparecer-tarde mt-6 border-t-[3px] border-double border-filete pt-5">
             <a
               href="#contenido"
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+              className="inline-flex h-11 items-center rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
             >
               Ver la carta
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4">
-                <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
             </a>
           </div>
         </div>

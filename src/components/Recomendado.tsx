@@ -15,7 +15,7 @@ export function Recomendado({ platos }: { platos: Plato[] }) {
     <section
       data-plato
       aria-labelledby="titulo-recomendado"
-      className="mt-10 overflow-hidden rounded-sm border border-filete bg-tabla/80 shadow-[0_1.5rem_3rem_-1rem_rgb(0_0_0/0.6)] sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+      className="mt-10 overflow-hidden rounded-sm border border-filete bg-tabla/80 shadow-panel sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
     >
       <div className="group relative aspect-[4/3] overflow-hidden sm:aspect-auto sm:min-h-[26rem]">
         <Image
@@ -28,10 +28,6 @@ export function Recomendado({ platos }: { platos: Plato[] }) {
         />
       </div>
       <div className="flex flex-col justify-center gap-4 p-6 sm:p-8">
-        <p className="flex items-center gap-3 font-versalitas text-lg text-ambar">
-          <span aria-hidden="true" className="h-px w-8 bg-ambar" />
-          Recomendado de la casa
-        </p>
         <h2
           id="titulo-recomendado"
           className="font-serif text-4xl leading-tight font-medium sm:text-5xl"
@@ -40,7 +36,8 @@ export function Recomendado({ platos }: { platos: Plato[] }) {
         </h2>
         <p className="text-lg text-avena">{plato.descripcion}</p>
         <p className="font-serif italic text-avena">
-          Hecho al carbón de encina y servido en su tabla, con sal en escamas.
+          La recomendación de la casa: hecho al carbón de encina y servido en
+          su tabla, con sal en escamas.
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-double border-filete pt-4">
           <span className="font-serif text-4xl font-medium text-ambar">
