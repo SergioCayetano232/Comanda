@@ -14,7 +14,9 @@ export function FiltroCategorias({ opciones, seleccionado, onCambiar }: Props) {
     <div
       role="group"
       aria-label="Filtrar por categoría"
-      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1"
+      // py-1: el desplazamiento horizontal recorta también en vertical y el anillo
+      // de foco sobresale 4 px del botón.
+      className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1"
     >
       {opciones.map((opcion) => {
         const activo = opcion.id === seleccionado;

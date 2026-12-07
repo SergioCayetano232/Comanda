@@ -37,7 +37,9 @@ export function Franja({
   return (
     <div
       ref={refFranja}
-      className="relative isolate -mx-4 flex aspect-[12/5] items-end overflow-hidden border-b-[3px] border-double border-filete sm:mx-0 sm:aspect-[3/1] sm:rounded-t-sm"
+      // overflow-clip y no hidden: con hidden, buscar en la página o
+      // scrollIntoView desplazan la franja por dentro y asoma la foto sin oscurecer.
+      className="relative isolate -mx-4 flex aspect-[12/5] items-end overflow-clip border-b-[3px] border-double border-filete sm:mx-0 sm:aspect-[3/1] sm:rounded-t-sm"
     >
       <div ref={refCapa} className="absolute inset-x-0 -inset-y-[12%] -z-10">
         {/* Foto de ambiente: alt vacío, el título ya dice qué hay */}

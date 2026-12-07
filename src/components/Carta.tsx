@@ -8,7 +8,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Carta as DatosCarta } from "@/data/carta";
 import { FOTOS_FRANJAS } from "@/data/fotos";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
@@ -95,7 +95,7 @@ function ListaCarta({
     <>
       <div
         ref={refFiltro}
-        className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 py-3 sm:mx-0 sm:px-0"
+        className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 pt-2 pb-3 sm:mx-0 sm:px-0"
       >
         <FiltroCategorias
           opciones={opciones}
@@ -159,6 +159,9 @@ function ListaCarta({
 // La franja y el título aparecen al llegar a ellos; los platos no. Va con
 // useInView y no con whileInView porque AnimatePresence, con initial={false},
 // se salta la animación inicial de todo lo que lleva dentro.
+// El HTML del servidor los trae visibles, para que se vean aunque el script
+// tarde o falle. Al cargar, se ocultan solo los que quedan por debajo de la
+// pantalla, y sin animación: nadie los ve desaparecer.
 function Aparecer({
   reducido,
   children,
@@ -168,14 +171,24 @@ function Aparecer({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const visto = useInView(ref, { once: true, amount: 0.3 });
+  const [esperando, setEsperando] = useState(false);
+
+  useEffect(() => {
+    const caja = ref.current?.getBoundingClientRect();
+    if (caja && caja.top > window.innerHeight) setEsperando(true);
+  }, []);
+
+  const oculto = esperando && !visto && !reducido;
 
   return (
     <motion.div
       ref={ref}
       initial={false}
-      animate={visto ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      animate={oculto ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
       transition={
-        reducido ? { duration: 0 } : { duration: 0.6, ease: "easeOut" }
+        oculto || reducido
+          ? { duration: 0 }
+          : { duration: 0.6, ease: "easeOut" }
       }
     >
       {children}

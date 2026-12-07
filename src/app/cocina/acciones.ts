@@ -6,7 +6,9 @@ import { leerCuentaDemo, restablecerCuentaDemo } from "@/lib/demo";
 import type { ResultadoAvance } from "@/lib/estados-cocina";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
-export type EstadoEntrar = { error: string | null };
+// email: lo escrito, para volver a ponerlo en el campo; React vacía el
+// formulario al terminar la acción.
+export type EstadoEntrar = { error: string | null; email?: string };
 
 export async function entrar(
   _anterior: EstadoEntrar,
@@ -15,16 +17,16 @@ export async function entrar(
   const email = String(datos.get("email") ?? "").trim();
   const contrasena = String(datos.get("contrasena") ?? "");
   if (!email || !contrasena) {
-    return { error: "Escribe el correo y la contraseña." };
+    return { error: "Escribe el correo y la contraseña.", email };
   }
 
   const supabase = await crearClienteSesion();
   const { error } = await supabase.auth.signInWithPassword({ email, password: contrasena });
   if (error) {
     // El mismo mensaje para correo y contraseña: no revela qué cuentas existen.
-    return { error: "El correo o la contraseña no son correctos." };
+    return { error: "El correo o la contraseña no son correctos.", email };
   }
-  return comprobarPersonal(supabase);
+  return { ...(await comprobarPersonal(supabase)), email };
 }
 
 // «Entrar como demo». Primero se intenta con los datos guardados; solo si

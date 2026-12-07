@@ -24,6 +24,7 @@ export function FormularioEntrar() {
           autoComplete="username"
           required
           spellCheck={false}
+          defaultValue={estado.email}
           className={campo}
         />
       </div>
@@ -46,8 +47,10 @@ export function FormularioEntrar() {
       </p>
       <button
         type="submit"
-        disabled={enviando}
-        className="h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-70"
+        // aria-disabled y no disabled: el botón conserva el foco del teclado
+        aria-disabled={enviando}
+        onClick={(e) => enviando && e.preventDefault()}
+        className="h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:cursor-wait aria-disabled:opacity-70 aria-disabled:hover:bg-ambar"
       >
         {enviando ? "Entrando…" : "Entrar"}
       </button>
@@ -69,8 +72,9 @@ export function BotonDemo() {
       </p>
       <button
         type="submit"
-        disabled={enviando}
-        className="h-14 w-full rounded-full border border-ambar text-lg font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-70"
+        aria-disabled={enviando}
+        onClick={(e) => enviando && e.preventDefault()}
+        className="h-14 w-full rounded-full border border-ambar text-lg font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:cursor-wait aria-disabled:opacity-70 aria-disabled:hover:bg-transparent aria-disabled:hover:text-ambar"
       >
         {enviando ? "Entrando…" : "Entrar como demo"}
       </button>

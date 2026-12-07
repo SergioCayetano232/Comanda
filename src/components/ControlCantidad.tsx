@@ -13,7 +13,7 @@ type Props = {
 };
 
 const boton =
-  "flex size-11 items-center justify-center rounded-full border border-avena/70 text-xl leading-none hover:border-crema active:bg-tabla focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-40 disabled:hover:border-avena/70";
+  "flex size-11 items-center justify-center rounded-full border border-avena/70 text-xl leading-none hover:border-crema active:bg-tabla focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-avena/70";
 
 export function ControlCantidad({
   id,
@@ -24,6 +24,7 @@ export function ControlCantidad({
   onQuitarUltima,
 }: Props) {
   const sufijo = contexto ? `, ${contexto}` : "";
+  const enMaximo = cantidad >= CANTIDAD_MAXIMA;
 
   function restar() {
     if (cantidad === 1) onQuitarUltima?.();
@@ -54,9 +55,14 @@ export function ControlCantidad({
       <button
         ref={refMas}
         type="button"
-        onClick={() => cambiarCantidad(id, cantidad + 1)}
-        disabled={cantidad >= CANTIDAD_MAXIMA}
-        aria-label={`Añadir una unidad: ${nombre}${sufijo}`}
+        onClick={() => !enMaximo && cambiarCantidad(id, cantidad + 1)}
+        // aria-disabled y no disabled: al llegar al máximo no se pierde el foco
+        aria-disabled={enMaximo}
+        aria-label={
+          enMaximo
+            ? `Añadir una unidad: ${nombre}${sufijo}. Ya tienes el máximo, ${CANTIDAD_MAXIMA}`
+            : `Añadir una unidad: ${nombre}${sufijo}`
+        }
         className={boton}
       >
         <span aria-hidden="true">+</span>
