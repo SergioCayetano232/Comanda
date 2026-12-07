@@ -3,6 +3,7 @@ import { cache } from "react";
 import { crearClienteSesion } from "./supabase/sesion";
 
 import {
+  NOMBRE_PRUEBA,
   SIGUIENTE,
   type EstadoCocina,
   type PedidoCocina,
@@ -52,6 +53,7 @@ type Fila = {
   id: string;
   estado: EstadoCocina;
   total_centimos: number;
+  nombre_cliente: string | null;
   pagado_en: string;
   lineas_pedido: {
     id: string;
@@ -73,6 +75,7 @@ function aPedido(f: Fila): PedidoCocina {
   return {
     id: f.id,
     numero: f.id.slice(0, 8).toUpperCase(),
+    prueba: f.nombre_cliente === NOMBRE_PRUEBA,
     estado: f.estado,
     total: f.total_centimos,
     pagadoEn: f.pagado_en,
@@ -94,7 +97,7 @@ export async function leerPedidosDeHoy(): Promise<PedidoCocina[]> {
   const { data, error } = await supabase
     .from("pedidos")
     .select(
-      "id, estado, total_centimos, pagado_en, lineas_pedido (id, nombre, cantidad, platos (orden, categorias (orden)))",
+      "id, estado, total_centimos, nombre_cliente, pagado_en, lineas_pedido (id, nombre, cantidad, platos (orden, categorias (orden)))",
     )
     .in("estado", ["pagado", "en_preparacion", "listo", "entregado"])
     .gte("pagado_en", inicioDeHoyEnMadrid())

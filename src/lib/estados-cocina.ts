@@ -2,9 +2,14 @@
 
 export type EstadoCocina = "pagado" | "en_preparacion" | "listo" | "entregado";
 
+// Nombre que llevan los pedidos de las pruebas automáticas (e2e/). En el panel
+// se marcan, para distinguirlos de los de los visitantes de la demo.
+export const NOMBRE_PRUEBA = "Prueba automática";
+
 export type PedidoCocina = {
   id: string;
   numero: string;
+  prueba: boolean;
   estado: EstadoCocina;
   total: number;
   pagadoEn: string;

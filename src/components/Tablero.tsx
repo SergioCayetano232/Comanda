@@ -4,7 +4,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { avanzar, salir } from "@/app/cocina/acciones";
-import type { EstadoCocina, PedidoCocina } from "@/lib/estados-cocina";
+import { NOMBRE_PRUEBA, type EstadoCocina, type PedidoCocina } from "@/lib/estados-cocina";
 import { clienteNavegador } from "@/lib/supabase/navegador";
 
 const COLUMNAS: {
@@ -284,6 +284,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
                           </span>
                         </div>
                         {nuevo && <p className="mt-1 text-sm font-bold text-ambar">Nuevo</p>}
+                        {p.prueba && <p className="mt-1 text-sm text-avena">{NOMBRE_PRUEBA}</p>}
                         <ul className="mt-3 space-y-1 text-lg">
                           {p.lineas.map((l) => (
                             <li key={l.id}>
@@ -332,6 +333,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
             {entregados.map((p) => (
               <li key={p.id} className="flex flex-wrap gap-x-4 py-2 text-avena">
                 <span className="font-bold text-crema">Nº&nbsp;{p.numero}</span>
+                {p.prueba && <span>{NOMBRE_PRUEBA}</span>}
                 <span>{hora.format(new Date(p.pagadoEn))}</span>
                 <span>{p.lineas.map((l) => `${l.cantidad} × ${l.nombre}`).join(", ")}</span>
               </li>
