@@ -204,6 +204,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
           <p className="font-versalitas text-lg text-ambar">Taberna La Brasa</p>
           <h1 className="font-serif text-4xl font-medium">Cocina</h1>
           <p className="mt-1 text-avena first-letter:uppercase">{hoy}</p>
+          <p className="mt-1 text-sm break-words text-avena">Has entrado como {email}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <p role="status" className="flex items-center gap-2 text-sm text-avena">
@@ -219,16 +220,14 @@ export function Tablero({ pedidos, email, hoy }: Props) {
           </p>
           <button
             type="button"
-            aria-pressed={sonido}
             onClick={cambiarSonido}
             className={`${boton} h-12 border px-5 ${sonido ? "border-ambar bg-ambar text-madera" : "border-avena/70 hover:border-crema"}`}
           >
-            {sonido ? "Sonido activado" : "Activar sonido"}
+            {sonido ? "Quitar sonido" : "Activar sonido"}
           </button>
           <form action={salir}>
             <button
               type="submit"
-              title={email}
               className={`${boton} h-12 border border-avena/70 px-5 hover:border-crema`}
             >
               Salir
@@ -296,7 +295,11 @@ export function Tablero({ pedidos, email, hoy }: Props) {
                           type="button"
                           data-foco={p.id}
                           aria-disabled={ocupado === p.id}
-                          aria-label={`${col.accion}: pedido ${p.numero}`}
+                          aria-label={
+                            ocupado === p.id
+                              ? `Guardando el pedido ${p.numero}…`
+                              : `${col.accion}: pedido ${p.numero}`
+                          }
                           onClick={() => ocupado !== p.id && avanzarPedido(p)}
                           className={`${boton} mt-4 h-14 w-full bg-ambar text-lg text-madera hover:bg-crema active:bg-avena aria-disabled:cursor-wait aria-disabled:opacity-70`}
                         >
@@ -312,8 +315,16 @@ export function Tablero({ pedidos, email, hoy }: Props) {
         })}
       </div>
 
-      <details className="mt-10 border-t border-filete pt-4">
-        <summary className="flex min-h-11 cursor-pointer items-center font-versalitas text-2xl font-medium text-ambar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema">
+      <details className="group mt-10 border-t border-filete pt-4">
+        {/* Con flex el navegador quita el triángulo de <summary>: este lo sustituye */}
+        <summary className="flex min-h-11 cursor-pointer items-center gap-3 font-versalitas text-2xl font-medium text-ambar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+          >
+            <path d="M5 2.5 11 8l-6 5.5" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
           Entregados hoy ({entregados.length})
         </summary>
         {entregados.length > 0 && (
