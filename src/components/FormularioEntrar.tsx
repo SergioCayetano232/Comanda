@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { entrar, type EstadoEntrar } from "@/app/cocina/acciones";
+import { entrar, entrarComoDemo, type EstadoEntrar } from "@/app/cocina/acciones";
 
 const campo =
   "mt-2 block h-14 w-full rounded-sm border border-avena/70 bg-tabla px-4 text-lg text-crema placeholder:text-avena/70 focus-visible:border-crema focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema";
@@ -50,6 +50,29 @@ export function FormularioEntrar() {
         className="h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-70"
       >
         {enviando ? "Entrando…" : "Entrar"}
+      </button>
+    </form>
+  );
+}
+
+// Entra con la cuenta de demostración: el servidor ya conoce sus datos.
+export function BotonDemo() {
+  const [estado, accion, enviando] = useActionState<EstadoEntrar, FormData>(
+    entrarComoDemo,
+    { error: null },
+  );
+
+  return (
+    <form action={accion} className="mt-6">
+      <p role="alert" className="mb-4 font-bold text-crema empty:hidden">
+        {estado.error}
+      </p>
+      <button
+        type="submit"
+        disabled={enviando}
+        className="h-14 w-full rounded-full border border-ambar text-lg font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema disabled:opacity-70"
+      >
+        {enviando ? "Entrando…" : "Entrar como demo"}
       </button>
     </form>
   );

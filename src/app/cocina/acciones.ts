@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { avanzarPedido } from "@/lib/cocina";
+import { leerCuentaDemo, restablecerCuentaDemo } from "@/lib/demo";
 import type { ResultadoAvance } from "@/lib/estados-cocina";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
@@ -23,8 +24,37 @@ export async function entrar(
     // El mismo mensaje para correo y contraseña: no revela qué cuentas existen.
     return { error: "El correo o la contraseña no son correctos." };
   }
+  return comprobarPersonal(supabase);
+}
 
-  // Tener cuenta no basta: tiene que estar en la lista de personal.
+// «Entrar como demo». Primero se intenta con los datos guardados; solo si
+// fallan (alguien los ha cambiado) se restablecen con la clave secreta y se
+// vuelve a intentar. Restablecerlos siempre cerraría la sesión de los demás
+// visitantes que estén dentro con la demo.
+export async function entrarComoDemo(): Promise<EstadoEntrar> {
+  const cuenta = leerCuentaDemo();
+  if (!cuenta) return { error: "La cuenta de demostración no está disponible." };
+
+  const supabase = await crearClienteSesion();
+  const credenciales = { email: cuenta.email, password: cuenta.contrasena };
+  let { error } = await supabase.auth.signInWithPassword(credenciales);
+  if (error) {
+    try {
+      await restablecerCuentaDemo(cuenta);
+    } catch (e) {
+      console.error(e);
+      return { error: "No se pudo preparar la cuenta de demostración. Prueba otra vez." };
+    }
+    ({ error } = await supabase.auth.signInWithPassword(credenciales));
+    if (error) return { error: "No se pudo entrar con la cuenta de demostración." };
+  }
+  return comprobarPersonal(supabase);
+}
+
+// Tener cuenta no basta: tiene que estar en la lista de personal.
+async function comprobarPersonal(
+  supabase: Awaited<ReturnType<typeof crearClienteSesion>>,
+): Promise<EstadoEntrar> {
   const { data: esPersonal } = await supabase.rpc("soy_personal");
   if (esPersonal !== true) {
     await supabase.auth.signOut();
