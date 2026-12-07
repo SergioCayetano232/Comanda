@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Tablero } from "@/components/Tablero";
 import { comprobarAcceso, leerPedidosDeHoy } from "@/lib/cocina";
@@ -28,6 +29,10 @@ export default function CocinaPage() {
 }
 
 async function Panel() {
+  // Todo el panel depende de la petición: la sesión (Supabase lee la hora para
+  // ver si ha caducado), los pedidos de hoy y la fecha. Sin esto, Next avisa
+  // de Date.now() al prerenderizar.
+  await connection();
   const acceso = await comprobarAcceso();
   if (acceso.tipo === "sin_sesion") redirect("/cocina/entrar");
 
