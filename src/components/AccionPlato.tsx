@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { anadir, useCarrito } from "@/lib/carrito";
+import { volarAlPedido } from "@/lib/vuelo";
 import { ControlCantidad } from "./ControlCantidad";
 
 type Props = {
@@ -47,9 +48,11 @@ export function AccionPlato({ id, nombre, contexto }: Props) {
     <button
       ref={refAnadir}
       type="button"
-      onClick={() => {
+      onClick={(e) => {
         moverFoco.current = true;
         anadir(id);
+        // La foto sale del bloque del plato que contiene el botón
+        volarAlPedido(e.currentTarget.closest("[data-plato]"));
       }}
       aria-label={`Añadir ${nombre} al pedido${sufijo}`}
       className="h-11 rounded-full border border-ambar px-5 font-bold text-ambar hover:bg-ambar hover:text-madera active:bg-ambar/80 active:text-madera focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"

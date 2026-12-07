@@ -1,7 +1,14 @@
 "use client";
 
+import {
+  AnimatePresence,
+  motion,
+  preloadFeatures,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useRef, useState, type ReactNode } from "react";
 import type { Carta as DatosCarta } from "@/data/carta";
 import { FOTOS_FRANJAS } from "@/data/fotos";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
@@ -69,9 +76,27 @@ function ListaCarta({
 
   const total = secciones.reduce((n, s) => n + s.platos.length, 0);
 
+  // Con «reducir movimiento» no se anima nada: los cambios son instantáneos.
+  const reducido = useReducedMotion() ?? false;
+  // El código que recoloca las secciones (unos 30 KB) no se descarga con la
+  // página: se pide al acercarse al filtro, antes del primer cambio.
+  const [recolocar, setRecolocar] = useState(false);
+  const prepararRecolocar = () => {
+    if (recolocar || reducido) return;
+    void preloadFeatures();
+    setRecolocar(true);
+  };
+  const transicion = reducido
+    ? { duration: 0 }
+    : { duration: 0.35, ease: [0.25, 0.8, 0.3, 1] as const };
+
   return (
     <>
-      <div className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 py-3 sm:mx-0 sm:px-0">
+      <div
+        onPointerEnter={prepararRecolocar}
+        onFocus={prepararRecolocar}
+        className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 py-3 sm:mx-0 sm:px-0"
+      >
         <FiltroCategorias
           opciones={opciones}
           seleccionado={filtro}
@@ -83,37 +108,77 @@ function ListaCarta({
         {total} platos
       </p>
 
-      {secciones.map((seccion, i) => {
-        const franja = FOTOS_FRANJAS[seccion.id];
-        const titulo = (
-          <h2
-            id={`sec-${seccion.id}`}
-            className={`group flex items-end gap-3 font-versalitas font-medium text-ambar ${
-              franja
-                ? "text-4xl [text-shadow:0_2px_16px_rgb(28_19_13/0.9)] sm:text-5xl"
-                : "border-b-[3px] border-double border-filete pb-2 text-3xl"
-            }`}
-          >
-            <Ilustracion categoria={seccion.id} />
-            {seccion.nombre}
-          </h2>
-        );
-        return (
-          <section
-            key={seccion.id}
-            aria-labelledby={`sec-${seccion.id}`}
-            className={franja ? "mt-12" : "mt-10"}
-          >
-            {i > 0 && !franja && <Ornamento className="mb-10" />}
-            {franja ? <Franja foto={franja}>{titulo}</Franja> : titulo}
-            <ul className="divide-y divide-filete">
-              {seccion.platos.map((plato) => (
-                <PlatoItem key={plato.id} plato={plato} />
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+      {/* Al cambiar de categoría, las secciones que salen se desvanecen y las
+          que quedan se recolocan en su sitio nuevo con transform. */}
+      <div className="relative">
+        <AnimatePresence initial={false} mode="popLayout">
+          {secciones.map((seccion, i) => {
+            const franja = FOTOS_FRANJAS[seccion.id];
+            const titulo = (
+              <h2
+                id={`sec-${seccion.id}`}
+                className={`group flex items-end gap-3 font-versalitas font-medium text-ambar ${
+                  franja
+                    ? "text-4xl [text-shadow:0_2px_16px_rgb(28_19_13/0.9)] sm:text-5xl"
+                    : "border-b-[3px] border-double border-filete pb-2 text-3xl"
+                }`}
+              >
+                <Ilustracion categoria={seccion.id} />
+                {seccion.nombre}
+              </h2>
+            );
+            return (
+              <motion.section
+                key={seccion.id}
+                layout={recolocar ? "position" : false}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={transicion}
+                aria-labelledby={`sec-${seccion.id}`}
+                className={franja ? "mt-12" : "mt-10"}
+              >
+                {i > 0 && !franja && <Ornamento className="mb-10" />}
+                <Aparecer reducido={reducido}>
+                  {franja ? <Franja foto={franja}>{titulo}</Franja> : titulo}
+                </Aparecer>
+                <ul className="divide-y divide-filete">
+                  {seccion.platos.map((plato) => (
+                    <PlatoItem key={plato.id} plato={plato} />
+                  ))}
+                </ul>
+              </motion.section>
+            );
+          })}
+        </AnimatePresence>
+      </div>
     </>
+  );
+}
+
+// La franja y el título aparecen al llegar a ellos; los platos no. Va con
+// useInView y no con whileInView porque AnimatePresence, con initial={false},
+// se salta la animación inicial de todo lo que lleva dentro.
+function Aparecer({
+  reducido,
+  children,
+}: {
+  reducido: boolean;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visto = useInView(ref, { once: true, amount: 0.3 });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={false}
+      animate={visto ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={
+        reducido ? { duration: 0 } : { duration: 0.6, ease: "easeOut" }
+      }
+    >
+      {children}
+    </motion.div>
   );
 }

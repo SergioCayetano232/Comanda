@@ -13,6 +13,7 @@ export function Recomendado({ platos }: { platos: Plato[] }) {
 
   return (
     <section
+      data-plato
       aria-labelledby="titulo-recomendado"
       className="mt-10 overflow-hidden rounded-sm border border-filete bg-tabla/80 shadow-[0_1.5rem_3rem_-1rem_rgb(0_0_0/0.6)] sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
     >
@@ -23,7 +24,7 @@ export function Recomendado({ platos }: { platos: Plato[] }) {
           fill
           placeholder="blur"
           sizes="(min-width: 1280px) 400px, (min-width: 640px) 52vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
         />
       </div>
       <div className="flex flex-col justify-center gap-4 p-6 sm:p-8">

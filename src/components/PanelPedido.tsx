@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { quitar, useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/precio";
+import { useSalto } from "@/lib/vuelo";
 import { ControlCantidad } from "./ControlCantidad";
 import { Ornamento } from "./Ornamento";
 
@@ -15,6 +16,7 @@ const CONTEXTO = "en tu pedido";
 export function PanelPedido() {
   const { cargado, lineas, unidades, total } = useCarrito();
   const refTitulo = useRef<HTMLHeadingElement>(null);
+  const refContador = useSalto<HTMLSpanElement>(unidades, cargado);
 
   // Al quitar la última unidad de una línea su botón desaparece: el foco va al título.
   const enfocarTitulo = () => refTitulo.current?.focus();
@@ -27,6 +29,7 @@ export function PanelPedido() {
             id="titulo-panel"
             ref={refTitulo}
             tabIndex={-1}
+            data-destino-pedido="titulo"
             className="border-b-[3px] border-double border-filete pb-2 font-versalitas text-3xl font-medium text-ambar focus:outline-none"
           >
             Tu pedido
@@ -92,7 +95,15 @@ export function PanelPedido() {
             <div className="border-t-[3px] border-double border-filete px-6 pt-4 pb-6">
               <p className="flex items-baseline justify-between gap-3">
                 <span>
-                  Total · {unidades} {unidades === 1 ? "producto" : "productos"}
+                  Total ·{" "}
+                  <span
+                    ref={refContador}
+                    data-destino-pedido="contador"
+                    className="inline-block font-bold text-crema"
+                  >
+                    {unidades}
+                  </span>{" "}
+                  {unidades === 1 ? "producto" : "productos"}
                 </span>
                 <span className="font-serif text-3xl font-medium text-ambar">
                   {formatearPrecio(total)}
