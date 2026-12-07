@@ -1,71 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Comanda
 
-## Getting Started
+Comanda es la web de pedidos para recoger de Taberna La Brasa, un asador que me he inventado. Eliges en la carta, pagas con Stripe y el pedido aparece al momento en el panel de la cocina.
 
-First, run the development server:
+La hice para practicar un pago completo, del carrito a la cocina, con la seguridad puesta en la base de datos y no solo en la pantalla.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Puedes abrirla aquí: [comanda-olive.vercel.app](https://comanda-olive.vercel.app)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+![La carta en escritorio, con la sección Brasa filtrada y el pedido a la derecha](docs/captura.png)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cómo probarla
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Añade platos y pulsa «Pagar».
+2. En Stripe, paga con la tarjeta `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC.
+3. Entra en [/cocina/entrar](https://comanda-olive.vercel.app/cocina/entrar) y pulsa «Entrar como demo». Ahí verás tu pedido y podrás llevarlo hasta «Entregado».
 
-## Learn More
+El restaurante es ficticio y los pagos son de prueba, sin cobros reales. La cocina es una demo compartida: puede que veas pedidos de otras personas.
 
-To learn more about Next.js, take a look at the following resources:
+## Qué hace
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Carta con filtro por categoría y carrito que se guarda en el navegador.
+- Pago con Stripe Checkout.
+- La página del pedido cambia sola de estado cuando llega el pago.
+- Panel de cocina en tiempo real, con aviso sonoro opcional.
+- Cuenta de demostración para entrar en la cocina sin registrarse.
+- Una tarea diaria: cada noche cancela los pedidos que se quedaron sin pagar y deja la cuenta demo como estaba.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+La lista completa está en [docs/funciones.md](docs/funciones.md).
 
-## Deploy on Vercel
+## Con qué está hecha
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js 16, React 19 y TypeScript.
+- Tailwind CSS 4 y Motion para las animaciones.
+- Supabase: Postgres con RLS, Auth y Realtime.
+- Stripe Checkout y sus webhooks.
+- Playwright para las pruebas y Vercel para publicarla.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Decisiones
 
-## Créditos de las fotos
+- **Precios calculados en el servidor.** El navegador solo envía ids y cantidades. Una función de Postgres lee los precios de la carta y crea el pedido con sus líneas en una sola transacción.
+- **Permisos en la propia base de datos.** Con las claves del navegador no se ve ningún pedido. El personal de cocina solo ve los pedidos pagados y las columnas que usa el panel, y solo puede cambiar el estado.
+- **Webhook verificado e idempotente.** Compruebo la firma de Stripe y que el importe coincide con el del pedido. Solo marco como pagado un pedido que sigue pendiente, así que un aviso repetido no cambia nada.
+- **Estados que solo avanzan.** Un trigger de Postgres solo deja pasar de pendiente a pagado o cancelado, y de pagado a en preparación, listo y entregado. Da igual quién lo intente: la cocina, el webhook o el editor SQL.
 
-Todas las fotos se usan con la licencia gratuita de [Pexels](https://www.pexels.com/license/) o de [Unsplash](https://unsplash.com/license), según la columna «Web». Están recortadas y comprimidas en `public/fotos/`.
+## Ejecutarla en tu ordenador
 
-| Archivo | Autor | Foto | Web |
-| --- | --- | --- | --- |
-| `cabecera.jpg`, `cabecera-vertical.jpg` | Andrej Zeman | [Brasas en una parrilla de carbón](https://www.pexels.com/photo/grilling-meat-on-a-charcoal-grill-5533764/) | Pexels |
-| `recomendado.jpg` | Dadan Ramdani | [Chuletón sobre tabla de madera](https://www.pexels.com/photo/grilled-meat-on-a-cutting-board-27772885/) | Pexels |
-| `franja-entrantes.jpg` | Torsten Dettlaff | [Embutido, pan y aceitunas sobre pizarra](https://www.pexels.com/photo/meat-and-bread-slices-on-top-of-black-table-59524/) | Pexels |
-| `franja-brasa.jpg` | Craig Dennis | [Brochetas sobre el carbón](https://www.pexels.com/photo/closeup-photo-of-barbecues-899237/) | Pexels |
-| `franja-bocadillos.jpg` | Nano Erdozain | [Bocadillo de jamón y queso](https://www.pexels.com/photo/close-up-of-a-sandwich-25048970/) | Pexels |
-| `franja-postres.jpg` | Teresa Jang | [Flan con caramelo](https://www.pexels.com/photo/spanish-flan-dessert-18089587/) | Pexels |
-| `franja-bebidas.jpg` | tom davis | [Tabla de cañas sobre madera](https://www.pexels.com/photo/craft-beer-sampler-on-rustic-wooden-table-30224702/) | Pexels |
-| `chuleton.jpg` | René Roa | [Chuletón sobre la llama](https://www.pexels.com/photo/meat-with-bone-on-a-flaming-grill-12261087/) | Pexels |
-| `costillas.jpg` | Julia Filirovska | [Costillas en la parrilla](https://www.pexels.com/photo/meat-grilling-on-barbe-8250286/) | Pexels |
-| `pollo.jpg` | Diana | [Pollo a la parrilla de noche](https://www.pexels.com/photo/grilled-chicken-wings-on-barbecue-at-night-35382694/) | Pexels |
-| `chorizo.jpg` | Mateusz Dach | [Chorizos en parrilla de carbón](https://www.pexels.com/photo/two-sausages-on-charcoal-grill-1275692/) | Pexels |
-| `pulpo.jpg` | Tomi Saputra | [Pulpo sobre la llama](https://www.pexels.com/photo/grilled-octopus-tentacle-on-rustic-flame-34973510/) | Pexels |
-| `croquetas.jpg` | Alexandre Lima | [Croquetas con salsa](https://www.pexels.com/photo/potato-croquettes-and-a-bowl-of-dressing-19963516/) | Pexels |
-| `bravas.jpg` | Nano Erdozain | [Patatas bravas](https://www.pexels.com/photo/delicious-patatas-bravas-with-spicy-sauce-28490819/) | Pexels |
-| `pimientos.jpg` | Gonzalo Guzmán García | [Pimientos de Padrón](https://www.pexels.com/photo/delicious-spanish-fried-padron-peppers-tapas-38681381/) | Pexels |
-| `provoleta.jpg` | Tiago Morheto | [Queso fundido con tomates](https://www.pexels.com/photo/gourmet-baked-cheese-with-cherry-tomatoes-and-bread-29095928/) | Pexels |
-| `tomate.jpg` | Gonzalo Guzmán García | [Tomate con bonito y cebolla](https://www.pexels.com/photo/delicious-tuna-salad-with-tomatoes-and-onions-38681226/) | Pexels |
-| `calamares.jpg` | Matias Mango | [Bocadillo de calamares](https://www.pexels.com/photo/close-up-of-an-italian-style-sandwich-and-a-cocktail-served-in-a-restaurant-20718495/) | Pexels |
-| `pepito.jpg` | Yoad Shejtman | [Bocadillo en barra sobre tabla](https://unsplash.com/photos/a-sandwich-on-a-cutting-board-on-a-table--GOmnu8Ca_0) | Unsplash |
-| `jamon.jpg` | Julias Torten und Törtchen | [Bocadillo de jamón con tomate](https://www.pexels.com/photo/traditional-spanish-bocadillo-with-jamon-on-rustic-plate-31023834/) | Pexels |
-| `vegetal.jpg` | Martin.que | [Bocadillo de verduras](https://www.pexels.com/photo/veg-sanwich-14410236/) | Pexels |
-| `tarta-queso.jpg` | Pablo Rodríguez | [Tarta de queso con mermelada](https://www.pexels.com/photo/delicious-basque-cheesecake-slice-with-jam-32517227/) | Pexels |
-| `flan.jpg` | Gu Ko | [Flan con caramelo](https://www.pexels.com/photo/delicious-caramel-flan-with-spoon-in-cafe-31872297/) | Pexels |
-| `pina.jpg` | Sylwester Ficek | [Piña asada con nata](https://www.pexels.com/photo/grilled-pineapple-dessert-with-cream-and-red-currants-32844957/) | Pexels |
-| `cana.jpg` | Olia Nayda | [Caña de cerveza](https://www.pexels.com/photo/close-up-photo-of-beer-in-a-drinking-glass-10818336/) | Pexels |
-| `vino.jpg` | Bade Saba | [Copa de vino tinto](https://www.pexels.com/photo/clear-wine-glass-with-red-wine-14465764/) | Pexels |
-| `agua.jpg` | Giorgio Trovato | [Vaso de agua sobre madera](https://unsplash.com/photos/clear-drinking-glass-on-brown-wooden-chair-wXd6RQfAbAI) | Unsplash |
-| `refresco.jpg` | Ron Lach | [Refresco con hielo](https://www.pexels.com/photo/a-glass-of-iced-cola-8879617/) | Pexels |
+1. `npm install`.
+2. Crea `.env.local` con las variables de [docs/instalacion.md](docs/instalacion.md).
+3. Ejecuta las migraciones de `supabase/migrations` en orden y después `supabase/seed.sql`.
+4. Reenvía los avisos de Stripe con `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+5. `npm run dev` y abre `http://localhost:3000`.
+
+En [docs/instalacion.md](docs/instalacion.md) está el resto: qué es cada variable, la cuenta de cocina y los eventos de Stripe.
+
+## Pruebas
+
+`npm run test:e2e` lanza las pruebas de Playwright: la carta, el pago, el webhook, la cocina y la tarea diaria.
+Crean pedidos en la base de datos, marcados como «Prueba automática», y los dejan en «Entregado».
+
+## Licencia
+
+MIT. Úsalo, cámbialo y compártelo sin problema.
