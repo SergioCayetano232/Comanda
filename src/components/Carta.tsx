@@ -8,7 +8,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import type { Carta as DatosCarta } from "@/data/carta";
 import { FOTOS_FRANJAS } from "@/data/fotos";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
@@ -78,14 +78,15 @@ function ListaCarta({
 
   // Con «reducir movimiento» no se anima nada: los cambios son instantáneos.
   const reducido = useReducedMotion() ?? false;
-  // El código que recoloca las secciones (unos 30 KB) no se descarga con la
-  // página: se pide al acercarse al filtro, antes del primer cambio.
-  const [recolocar, setRecolocar] = useState(false);
-  const prepararRecolocar = () => {
-    if (recolocar || reducido) return;
-    void preloadFeatures();
-    setRecolocar(true);
-  };
+  // El código que recoloca las secciones (unos 14 KB) no se descarga con la
+  // página: se pide cuando la barra del filtro aparece en pantalla, para que
+  // esté listo antes del primer cambio, también en el móvil.
+  const refFiltro = useRef<HTMLDivElement>(null);
+  const filtroVisto = useInView(refFiltro, { once: true });
+  const recolocar = filtroVisto && !reducido;
+  useEffect(() => {
+    if (recolocar) void preloadFeatures();
+  }, [recolocar]);
   const transicion = reducido
     ? { duration: 0 }
     : { duration: 0.35, ease: [0.25, 0.8, 0.3, 1] as const };
@@ -93,8 +94,7 @@ function ListaCarta({
   return (
     <>
       <div
-        onPointerEnter={prepararRecolocar}
-        onFocus={prepararRecolocar}
+        ref={refFiltro}
         className="sticky top-0 z-10 -mx-4 border-b border-filete bg-madera px-4 py-3 sm:mx-0 sm:px-0"
       >
         <FiltroCategorias
