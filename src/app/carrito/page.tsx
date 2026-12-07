@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Pedido } from "@/components/Pedido";
-import { Pie } from "@/components/Pie";
+import { Pedido } from "@/components/pedido/Pedido";
+import { Pie } from "@/components/comun/Pie";
 import { ProveedorCarta } from "@/lib/carta-cliente";
 import { obtenerCarta } from "@/lib/carta-servidor";
 

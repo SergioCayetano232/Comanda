@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pie } from "@/components/Pie";
+import { Pie } from "@/components/comun/Pie";
 
 export const metadata: Metadata = {
   title: "Pago cancelado en Taberna La Brasa",

@@ -1,9 +1,9 @@
-import { Cabecera } from "@/components/Cabecera";
-import { Carta } from "@/components/Carta";
-import { PanelPedido } from "@/components/PanelPedido";
-import { Pie } from "@/components/Pie";
-import { Recomendado } from "@/components/Recomendado";
-import { ResumenPedido } from "@/components/ResumenPedido";
+import { Cabecera } from "@/components/portada/Cabecera";
+import { Carta } from "@/components/carta/Carta";
+import { PanelPedido } from "@/components/pedido/PanelPedido";
+import { Pie } from "@/components/comun/Pie";
+import { Recomendado } from "@/components/carta/Recomendado";
+import { ResumenPedido } from "@/components/pedido/ResumenPedido";
 import { ProveedorCarta } from "@/lib/carta-cliente";
 import { obtenerCarta } from "@/lib/carta-servidor";
 

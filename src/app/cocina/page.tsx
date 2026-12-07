@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { Tablero } from "@/components/Tablero";
+import { Tablero } from "@/components/cocina/Tablero";
 import { comprobarAcceso, leerPedidosDeHoy } from "@/lib/cocina";
 import { salir } from "./acciones";
 

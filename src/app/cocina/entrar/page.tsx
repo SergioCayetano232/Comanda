@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BotonDemo, FormularioEntrar } from "@/components/FormularioEntrar";
+import { BotonDemo, FormularioEntrar } from "@/components/cocina/FormularioEntrar";
 import { leerCuentaDemo } from "@/lib/demo";
 
 export const metadata: Metadata = {

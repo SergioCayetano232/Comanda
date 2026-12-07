@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { anadir, useCarrito } from "@/lib/carrito";
 import { volarAlPedido } from "@/lib/vuelo";
-import { ControlCantidad } from "./ControlCantidad";
+import { ControlCantidad } from "@/components/pedido/ControlCantidad";
 
 type Props = {
   id: string;

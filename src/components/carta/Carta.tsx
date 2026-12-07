@@ -14,7 +14,7 @@ import { FOTOS_FRANJAS } from "@/data/fotos";
 import { FiltroCategorias, type Filtro } from "./FiltroCategorias";
 import { Franja } from "./Franja";
 import { Ilustracion } from "./Ilustracion";
-import { Ornamento } from "./Ornamento";
+import { Ornamento } from "@/components/comun/Ornamento";
 import { PlatoItem } from "./PlatoItem";
 
 // Un valor que no sea una categoría (enlace viejo o mal escrito) muestra todo.

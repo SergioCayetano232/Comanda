@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ActualizarEstado } from "@/components/ActualizarEstado";
-import { Pie } from "@/components/Pie";
-import { VaciarCarrito } from "@/components/VaciarCarrito";
+import { ActualizarEstado } from "@/components/pedido/ActualizarEstado";
+import { Pie } from "@/components/comun/Pie";
+import { VaciarCarrito } from "@/components/pedido/VaciarCarrito";
 import { leerPedidoDeSesion, type EstadoPedido } from "@/lib/pedidos";
 import { formatearPrecio } from "@/lib/precio";
 

@@ -6,7 +6,7 @@ import { quitar, useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/precio";
 import { useSalto } from "@/lib/vuelo";
 import { ControlCantidad } from "./ControlCantidad";
-import { Ornamento } from "./Ornamento";
+import { Ornamento } from "@/components/comun/Ornamento";
 
 const CONTEXTO = "en tu pedido";
 
