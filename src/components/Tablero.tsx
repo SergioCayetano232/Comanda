@@ -20,7 +20,7 @@ const COLUMNAS: {
 
 const MENSAJES = {
   cambiado: "Otro dispositivo ya había cambiado ese pedido. La lista está actualizada.",
-  no_valido: "Ese cambio no está permitido.",
+  no_valido: "Ese cambio no está permitido. La lista ya muestra el estado actual.",
   error: "No se ha podido guardar el cambio. Inténtalo de nuevo.",
 } as const;
 
@@ -201,7 +201,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
     <>
       <header className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-double border-filete pb-4">
         <div>
-          <p className="font-versalitas text-lg text-ambar">Taberna La Brasa</p>
+          <p translate="no" className="font-versalitas text-lg text-ambar">Taberna La Brasa</p>
           <h1 className="font-serif text-4xl font-medium">Cocina</h1>
           <p className="mt-1 text-avena first-letter:uppercase">{hoy}</p>
           <p className="mt-1 text-sm break-words text-avena">Has entrado como {email}</p>
@@ -277,7 +277,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
                         className={`rounded-sm border bg-tabla p-4 ${nuevo ? "border-ambar" : "border-filete"}`}
                       >
                         <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="text-xl font-bold tracking-wide">Nº {p.numero}</h3>
+                          <h3 className="text-xl font-bold tracking-wide">Nº&nbsp;{p.numero}</h3>
                           <span className="text-avena">
                             <span className="sr-only">Pagado a las </span>
                             {hora.format(new Date(p.pagadoEn))}
@@ -331,9 +331,9 @@ export function Tablero({ pedidos, email, hoy }: Props) {
           <ul className="mt-2 divide-y divide-filete">
             {entregados.map((p) => (
               <li key={p.id} className="flex flex-wrap gap-x-4 py-2 text-avena">
-                <span className="font-bold text-crema">Nº {p.numero}</span>
+                <span className="font-bold text-crema">Nº&nbsp;{p.numero}</span>
                 <span>{hora.format(new Date(p.pagadoEn))}</span>
-                <span>{p.lineas.map((l) => `${l.cantidad} × ${l.nombre}`).join(", ")}</span>
+                <span>{p.lineas.map((l) => `${l.cantidad} × ${l.nombre}`).join(", ")}</span>
               </li>
             ))}
           </ul>

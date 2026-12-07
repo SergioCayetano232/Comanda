@@ -117,7 +117,7 @@ export function Pedido() {
                   </span>
                 </div>
                 <p className="text-sm text-avena">
-                  {formatearPrecio(linea.precio)} / ud.
+                  {formatearPrecio(linea.precio)}&nbsp;/&nbsp;ud.
                 </p>
                 <div className="mt-3 flex items-center justify-between gap-4">
                   <ControlCantidad

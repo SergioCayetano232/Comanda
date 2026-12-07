@@ -15,7 +15,9 @@ export function Pie({ className = "" }: { className?: string }) {
   return (
     <footer className={`mt-auto border-t-[3px] border-double border-filete bg-tabla/60 ${className}`}>
       <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 text-center">
-        <p className="font-versalitas text-3xl font-medium">Taberna La Brasa</p>
+        <p translate="no" className="font-versalitas text-3xl font-medium">
+          Taberna La Brasa
+        </p>
         <p className="mt-1 font-serif text-lg italic text-avena">
           Cocina de brasa y producto de temporada
         </p>

@@ -64,7 +64,7 @@ export default function PedidoConfirmadoPage({ searchParams }: Props) {
   return (
     <>
       <main id="contenido" className="mx-auto w-full max-w-2xl px-4 pt-12 pb-16">
-        <p className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
+        <p translate="no" className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
         {/* La URL solo se conoce al pedir la página: lo de dentro se genera entonces */}
         <Suspense fallback={<h1 className={titulo}>Consultando tu pedido…</h1>}>
           <EstadoDelPedido searchParams={searchParams} />
@@ -108,9 +108,11 @@ async function EstadoDelPedido({ searchParams }: Props) {
         <p className="mt-6">{TEXTOS[estado].texto}</p>
       </div>
 
-      {/* Mientras Stripe avisa del pago, cada 3 s durante un minuto; después,
-          mientras la cocina lo prepara, cada 15 s hasta que se entrega. */}
-      {estado === "pendiente_pago" && <ActualizarEstado cadaMs={3000} veces={20} />}
+      {/* Mientras Stripe avisa del pago, cada 3 s durante un minuto y luego cada
+          15 s; después, mientras la cocina lo prepara, cada 15 s hasta que se entrega. */}
+      {estado === "pendiente_pago" && (
+        <ActualizarEstado cadaMs={3000} veces={20} luegoCadaMs={15_000} />
+      )}
       {["pagado", "en_preparacion", "listo"].includes(estado) && (
         <ActualizarEstado cadaMs={15_000} />
       )}

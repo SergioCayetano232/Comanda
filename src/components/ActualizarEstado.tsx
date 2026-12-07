@@ -4,28 +4,38 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 // Vuelve a pedir la página al servidor para leer el estado del pedido.
-// Con «cadaMs», lo hace sola cada cierto tiempo (como mucho «veces» veces) y
-// se para mientras la pestaña no está visible. Siempre queda el botón.
+// Con «cadaMs», lo hace sola cada cierto tiempo; tras «veces» veces sigue cada
+// «luegoCadaMs». No lo hace mientras la pestaña no está visible. Siempre queda
+// el botón.
 export function ActualizarEstado({
   cadaMs,
   veces = Infinity,
+  luegoCadaMs,
 }: {
   cadaMs?: number;
   veces?: number;
+  luegoCadaMs?: number;
 }) {
   const router = useRouter();
 
   useEffect(() => {
     if (!cadaMs) return;
     let hechas = 0;
-    const id = setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      hechas++;
-      router.refresh();
-      if (hechas >= veces) clearInterval(id);
-    }, cadaMs);
-    return () => clearInterval(id);
-  }, [cadaMs, veces, router]);
+    let espera: ReturnType<typeof setTimeout>;
+    const siguiente = () => {
+      const ms = hechas < veces ? cadaMs : luegoCadaMs;
+      if (!ms) return;
+      espera = setTimeout(() => {
+        if (document.visibilityState === "visible") {
+          hechas++;
+          router.refresh();
+        }
+        siguiente();
+      }, ms);
+    };
+    siguiente();
+    return () => clearTimeout(espera);
+  }, [cadaMs, veces, luegoCadaMs, router]);
 
   return (
     <button

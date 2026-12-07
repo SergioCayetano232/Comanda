@@ -117,6 +117,8 @@ export function Cabecera() {
           </p>
           <TituloLetras
             texto="Taberna La Brasa"
+            // Es el nombre: el traductor del navegador no lo toca
+            translate="no"
             className="mt-2 font-serif text-6xl leading-[0.95] font-medium text-balance [text-shadow:0_2px_24px_rgb(28_19_13/0.8)] sm:text-8xl lg:text-9xl"
           />
           <div className="aparecer aparecer-tarde mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-[3px] border-double border-filete pt-5">

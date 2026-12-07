@@ -34,7 +34,7 @@ async function Panel() {
   if (acceso.tipo === "sin_acceso") {
     return (
       <main id="contenido" className="mx-auto w-full max-w-md px-4 pt-16 pb-16">
-        <p className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
+        <p translate="no" className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
         <h1 className="mt-2 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium">
           Sin acceso
         </h1>

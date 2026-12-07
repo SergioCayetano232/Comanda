@@ -33,7 +33,7 @@ export async function entrar(
   if (error) {
     // El mismo mensaje para correo y contraseña: no revela qué cuentas existen.
     return {
-      error: "El correo o la contraseña no son correctos.",
+      error: "El correo o la contraseña no son correctos. Revísalos y vuelve a intentarlo.",
       email,
       campos: ["email", "contrasena"],
     };
@@ -47,7 +47,7 @@ export async function entrar(
 // visitantes que estén dentro con la demo.
 export async function entrarComoDemo(): Promise<EstadoEntrar> {
   const cuenta = leerCuentaDemo();
-  if (!cuenta) return { error: "La cuenta de demostración no está disponible." };
+  if (!cuenta) return { error: "La cuenta de demostración no está disponible ahora. Prueba más tarde." };
 
   const supabase = await crearClienteSesion();
   const credenciales = { email: cuenta.email, password: cuenta.contrasena };
@@ -60,7 +60,7 @@ export async function entrarComoDemo(): Promise<EstadoEntrar> {
       return { error: "No se pudo preparar la cuenta de demostración. Prueba otra vez." };
     }
     ({ error } = await supabase.auth.signInWithPassword(credenciales));
-    if (error) return { error: "No se pudo entrar con la cuenta de demostración." };
+    if (error) return { error: "No se pudo entrar con la cuenta de demostración. Prueba otra vez en un momento." };
   }
   return comprobarPersonal(supabase);
 }
@@ -72,7 +72,7 @@ async function comprobarPersonal(
   const { data: esPersonal } = await supabase.rpc("soy_personal");
   if (esPersonal !== true) {
     await supabase.auth.signOut();
-    return { error: "Esta cuenta no tiene acceso al panel de cocina." };
+    return { error: "Esta cuenta no tiene acceso al panel de cocina. Entra con una cuenta del personal." };
   }
 
   redirect("/cocina");
