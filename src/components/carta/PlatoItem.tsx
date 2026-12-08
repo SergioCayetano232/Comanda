@@ -9,12 +9,7 @@ export function PlatoItem({ plato }: { plato: Plato }) {
   const foto = FOTOS_PLATOS[plato.id];
 
   return (
-    <li data-plato className="group relative isolate flex gap-4 py-4">
-      {/* Brillo cálido detrás de la fila al pasar el ratón: solo cambia la opacidad */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-3 inset-y-1 -z-10 rounded-sm bg-(image:--brillo-plato) opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
-      />
+    <li data-plato className="group flex gap-4 py-4">
       {foto && (
         // El zoom se queda dentro del marco gracias a overflow-hidden.
         <div className="relative mt-1 size-20 shrink-0 self-start overflow-hidden rounded-sm border border-filete sm:size-24">

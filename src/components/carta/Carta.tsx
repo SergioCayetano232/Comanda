@@ -117,10 +117,10 @@ function ListaCarta({
             const titulo = (
               <h2
                 id={`sec-${seccion.id}`}
-                className={`group flex items-end gap-3 font-versalitas font-medium text-ambar ${
+                className={`flex items-end gap-3 font-versalitas text-4xl font-medium text-ambar sm:text-5xl ${
                   franja
-                    ? "text-4xl text-shadow-franja sm:text-5xl"
-                    : "border-b-[3px] border-double border-filete pb-2 text-3xl"
+                    ? "text-shadow-franja"
+                    : "border-b border-filete pb-2"
                 }`}
               >
                 <Ilustracion categoria={seccion.id} />

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const titulo =
-  "mt-2 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium";
+  "mt-2 border-b border-filete pb-3 font-serif text-4xl font-medium";
 const enlace =
   "inline-flex min-h-11 items-center text-avena underline decoration-filete underline-offset-4 hover:text-ambar hover:decoration-ambar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema";
 

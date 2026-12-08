@@ -75,7 +75,7 @@ export function Pedido() {
       <h1
         ref={refTitulo}
         tabIndex={-1}
-        className="mt-4 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium focus:outline-none"
+        className="mt-4 border-b border-filete pb-3 font-serif text-4xl font-medium focus:outline-none"
       >
         Tu pedido
       </h1>
@@ -144,7 +144,7 @@ export function Pedido() {
             type="button"
             onClick={() => !ocupado && pagar()}
             aria-disabled={ocupado}
-            className="mt-8 h-14 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:cursor-wait aria-disabled:opacity-70 aria-disabled:hover:bg-ambar"
+            className="mt-8 h-12 w-full rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema aria-disabled:cursor-wait aria-disabled:opacity-70 aria-disabled:hover:bg-ambar"
           >
             {redirigiendo
               ? "Abriendo la página de pago…"

@@ -70,8 +70,7 @@ export function Ilustracion({ categoria }: { categoria: string }) {
       strokeWidth="1.3"
       strokeLinecap="round"
       strokeLinejoin="round"
-      // Al pasar el ratón por el título se inclina un poco; con «reducir movimiento», quieta
-      className="size-10 shrink-0 text-crema transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-3"
+      className="size-10 shrink-0 text-crema"
     >
       {DIBUJOS[categoria]}
     </svg>

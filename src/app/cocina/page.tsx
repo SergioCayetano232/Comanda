@@ -40,7 +40,7 @@ async function Panel() {
     return (
       <main id="contenido" className="mx-auto w-full max-w-md px-4 pt-16 pb-16">
         <p translate="no" className="font-versalitas text-xl text-ambar">Taberna La Brasa</p>
-        <h1 className="mt-2 border-b-[3px] border-double border-filete pb-3 font-serif text-4xl font-medium">
+        <h1 className="mt-2 border-b border-filete pb-3 font-serif text-4xl font-medium">
           Sin acceso
         </h1>
         <p className="mt-6">

@@ -199,7 +199,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
 
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-double border-filete pb-4">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-filete pb-4">
         <div>
           <p translate="no" className="font-versalitas text-lg text-ambar">Taberna La Brasa</p>
           <h1 className="font-serif text-4xl font-medium">Cocina</h1>
@@ -302,7 +302,7 @@ export function Tablero({ pedidos, email, hoy }: Props) {
                               : `${col.accion}: pedido ${p.numero}`
                           }
                           onClick={() => ocupado !== p.id && avanzarPedido(p)}
-                          className={`${boton} mt-4 h-14 w-full bg-ambar text-lg text-madera hover:bg-crema active:bg-avena aria-disabled:cursor-wait aria-disabled:opacity-70`}
+                          className={`${boton} mt-4 h-12 w-full bg-ambar text-lg text-madera hover:bg-crema active:bg-avena aria-disabled:cursor-wait aria-disabled:opacity-70`}
                         >
                           {ocupado === p.id ? "Guardando…" : col.accion}
                         </button>

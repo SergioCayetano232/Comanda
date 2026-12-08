@@ -6,7 +6,6 @@ import { quitar, useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/precio";
 import { useSalto } from "@/lib/vuelo";
 import { ControlCantidad } from "./ControlCantidad";
-import { Ornamento } from "@/components/comun/Ornamento";
 
 const CONTEXTO = "en tu pedido";
 
@@ -30,7 +29,7 @@ export function PanelPedido() {
             ref={refTitulo}
             tabIndex={-1}
             data-destino-pedido="titulo"
-            className="border-b-[3px] border-double border-filete pb-2 font-versalitas text-3xl font-medium text-ambar focus:outline-none"
+            className="border-b border-filete pb-2 font-versalitas text-3xl font-medium text-ambar focus:outline-none"
           >
             Tu pedido
           </h2>
@@ -52,7 +51,6 @@ export function PanelPedido() {
             <p className="mt-2 text-avena">
               Pulsa «Añadir» en cualquier plato y aparecerá aquí.
             </p>
-            <Ornamento className="mt-6" />
           </div>
         ) : (
           <>
@@ -92,7 +90,7 @@ export function PanelPedido() {
               ))}
             </ul>
 
-            <div className="border-t-[3px] border-double border-filete px-6 pt-4 pb-6">
+            <div className="border-t border-filete px-6 pt-4 pb-6">
               <p className="flex items-baseline justify-between gap-3">
                 <span>
                   Total de{" "}
@@ -111,7 +109,7 @@ export function PanelPedido() {
               </p>
               <Link
                 href="/carrito"
-                className="mt-4 flex h-14 items-center justify-center rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
+                className="mt-4 flex h-12 items-center justify-center rounded-full bg-ambar text-lg font-bold text-madera hover:bg-crema active:bg-avena focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crema"
               >
                 Revisar y pagar
               </Link>

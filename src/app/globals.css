@@ -21,18 +21,8 @@
   --font-sans: var(--font-alegreya-sans);
 }
 
-/* Brillos y humo, hechos con la ascua (242 137 59) y la crema (239 229 210) */
+/* Humo de la cabecera, hecho con la crema (239 229 210) */
 :root {
-  --brillo-portada: radial-gradient(
-    ellipse 60% 50% at 50% 50%,
-    rgb(242 137 59 / 0.1),
-    transparent 75%
-  );
-  --brillo-plato: radial-gradient(
-    ellipse 70% 90% at 12% 50%,
-    rgb(242 137 59 / 0.13),
-    transparent 75%
-  );
   --humo: radial-gradient(
     closest-side,
     rgb(239 229 210 / 0.16),
@@ -58,15 +48,7 @@ html {
 
 body {
   overflow-x: clip;
-  /* Brillo cálido muy suave arriba, como la luz de la brasa. Fijo: no se anima. */
-  background:
-    radial-gradient(
-      ellipse 90% 38rem at 50% 0,
-      color-mix(in srgb, var(--color-ascua) 9%, transparent),
-      transparent 70%
-    )
-    no-repeat,
-    var(--color-madera);
+  background: var(--color-madera);
   color: var(--color-crema);
   font-family: var(--font-sans), system-ui, sans-serif;
   /* Alegreya Sans tiene la x baja: un punto más que el tamaño por defecto */

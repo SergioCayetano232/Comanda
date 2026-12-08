@@ -39,7 +39,7 @@ export function Recomendado({ platos }: { platos: Plato[] }) {
           La recomendación de la casa: hecho al carbón de encina y servido en
           su tabla, con sal en escamas.
         </p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-double border-filete pt-4">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-filete pt-4">
           <span className="font-serif text-4xl font-medium text-ambar">
             {formatearPrecio(plato.precio)}
           </span>
